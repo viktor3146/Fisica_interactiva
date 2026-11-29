@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+
+    <title>Atwood</title>
+
+    <meta name="description" content="A framework for easily creating beautiful presentations using HTML" />
+    <meta name="author" content="Hakim El Hattab" />
+
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="dist/reset.css" />
+    <link rel="stylesheet" href="dist/reveal.css" />
+    <link rel="stylesheet" href="dist/theme/black.css" id="theme" />
+
+    <!-- Theme used for syntax highlighting of code -->
+    <link rel="stylesheet" href="dist/plugin/highlight/monokai.css" />
+</head>
+
+<body>
+    <div class="reveal">
+        <!-- Any section element inside of this container is displayed as a slide -->
+        <div class="slides">
+
+            <!-- SECCIÓN 1: PORTADA DE ENERGÍA -->
+            <section data-transition="zoom" data-background-video="videos/FondoMalla.mp4" data-background-video-loop
+                data-background-video-muted data-background-opacity="0.25" data-background-color="#0a0d12">
+                <div style="
+                display: flex; 
+                flex-direction: column; 
+                justify-content: center; 
+                align-items: center; 
+                height: 100vh;
+                font-size: medium;
+                ">
+
+                    <h1 class="r-fit-text"
+                        style="font-family: 'Orbitron', sans-serif; color: #00ffff; text-shadow: 0 0 20px rgba(0,255,255,0.6); margin-bottom: 0;">
+                        ENERGÍA
+                    </h1>
+                    <h3 style="color: #fff; margin-top: 0; letter-spacing: 4px;">
+                        TRABAJO, POTENCIA Y CONSERVACIÓN
+                    </h3>
+
+                    <!-- Ecuaciones iniciales (aparecen con fragment) -->
+                    <div style="margin-top: 40px; text-align: center; font-size: 1.2em;">
+                        <p class="fragment fade-up" style="color: #f59e0b; margin-bottom: 15px;">
+                            \[ W = F \cdot d \cos(\theta) \]
+                        </p>
+                        <p class="fragment fade-up" style="color: #10b981; margin-bottom: 15px;">
+                            \[ P = \frac{W}{t} \]
+                        </p>
+                        <p class="fragment fade-up" style="color: #ef4444;">
+                            \[ E_{mecánica} = EP + EC \]
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECCIÓN 1duplicada: PORTADA DE ENERGÍA -->
+            <section 
+            data-transition="convex" 
+            data-background-video="videos/FondoMalla.mp4" data-background-video-loop
+            data-background-video-muted data-background-opacity="0.25" data-background-color="#0a0d12">
+                <div style="
+                display: flex; 
+                flex-direction: column; 
+                justify-content: center; 
+                align-items: center; 
+                height: 100vh;
+                font-size: medium;
+                ">
+
+                    <h1 class="r-fit-text"
+                        style="font-family: 'Orbitron', sans-serif; color: #00ffff; text-shadow: 0 0 20px rgba(0,255,255,0.6); margin-bottom: 0;">
+                        ENERGÍA
+                    </h1>
+                    <h3 style="color: #fff; margin-top: 0; letter-spacing: 4px;">
+                        TRABAJO, POTENCIA Y CONSERVACIÓN
+                    </h3>
+
+                    <!-- Ecuaciones iniciales (aparecen con fragment) -->
+                    <div style="margin-top: 40px; text-align: center; font-size: 1.2em;">
+                        <p class="fragment fade-up" style="color: #f59e0b; margin-bottom: 15px;">
+                            \[ W = F \cdot d \cos(\theta) \]
+                        </p>
+                        <p class="fragment fade-up" style="color: #10b981; margin-bottom: 15px;">
+                            \[ P = \frac{W}{t} \]
+                        </p>
+                        <p class="fragment fade-up" style="color: #ef4444;">
+                            \[ E_{mecánica} = EP + EC \]
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECCIÓN 2: EL CONCEPTO DE TRABAJO -->
+            <section 
+                data-auto-animate 
+                data-transition="convex" 
+                data-background-video="videos/TrabajoYFuerza.mp4"
+                data-background-video-loop data-background-video-muted data-background-opacity="0.25"
+                data-background-color="#0a0d12">
+                <h2 style="color: #00ffff; font-family: 'Orbitron', sans-serif;">El Concepto de Trabajo</h2>
+
+                <div style="
+                display: flex; 
+                justify-content: center; 
+                align-items: center; 
+                gap: 100px; 
+                margin-top: 20px;
+
+                ">
+
+                    <!-- Texto descriptivo -->
+                    <div style="
+                    flex: 1; 
+                    text-align: left;
+
+                    ">
+                        <p style="font-size: 30px;">
+                            En el lenguaje cotidiano, trabajo significa <strong style="color: #08e025;">esfuerzo físico o mental</strong>.
+                        </p>
+                        
+                        <p class="fragment" 
+                        data-fragment-index="1" 
+                        style="
+                        font-size: 25px;
+                        color: #f59e0b; 
+                        margin-top: 286px;
+                        
+                        ">
+                            Pero en física, el trabajo se define como la aplicación de una <strong style="color: #08e025;">fuerza</strong> a lo
+                            largo de una <strong style="color: #08e025;">distancia</strong>.
+                        </p>
+                        <p class="fragment" 
+                        data-fragment-index="2" 
+                        style="
+                        font-size: 25px;
+                        margin-top: 10px;
+                        ">
+                            Para que exista trabajo, debe haber movimiento. Si empujas una pared y no se mueve,
+                            <strong>no realizas trabajo</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Fórmula principal -->
+                    <div style="
+                    flex: 1; 
+                    display: flex; 
+                    justify-content: center;
+                    margin-top: -10px;
+                    ">
+                        <div class="fragment" 
+                        data-fragment-index="1"
+                            style="
+                            padding: 30px; 
+                            background: rgba(0, 255, 255, 0.1); 
+                            border-radius: 15px; border: 2px solid #00ffff;
+                            
+                            ">
+
+                            \[ W = {\color{red}F} \cdot d \]
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECCIÓN 2.1: TRABAJO CON ÁNGULO -->
+            <section 
+             
+            data-transition="convex" 
+            data-background="imagenes/fuerza.png"
+            data-background-opacity="0.25"
+            >
+
+                <h2 style="color: #00ffff; font-family: 'Orbitron', sans-serif;">Trabajo con un Ángulo</h2>
+
+                <div style="display: flex; justify-content: center; align-items: center; gap: 40px; margin-top: 30px;">
+
+                    <div style="flex: 1; text-align: left;">
+                        <p>En el caso más general, la fuerza aplicada no siempre es <strong style="color: #ee0606;">paralela</strong> al movimiento.</p>
+                        <p class="fragment" style="color: #f59e0b; margin-top: 20px;">
+                            Si aplicas una fuerza con un ángulo <strong style="color: #08e025;">\(\theta\)</strong>, solo la <strong style="color: #08e025;">componente</strong>  de la fuerza en la
+                            dirección del movimiento realiza trabajo.
+                        </p>
+                    </div>
+
+                    <div style="flex: 1; display: flex; justify-content: center;">
+                        <div class="fragment"
+                            style="padding: 30px; background: rgba(245, 158, 11, 0.1); border-radius: 15px; border: 2px solid #f59e0b;">
+                            \[ W = F \cdot d \cdot \cos({\color{green}\theta}) \]
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3: TRABAJO EN UN PLANO INCLINADO -->
+            <section 
+            data-background-color="#0a0d12"
+            data-transition="convex"
+            
+            >
+                <h2 style="
+                color: #00ffff; 
+                font-family: 'Orbitron', sans-serif; 
+                margin-bottom: 10px;
+                
+                ">
+                    Trabajo y Trayectoria
+                </h2>
+
+
+                <!-- Ecuación en la parte superior -->
+                <div style="
+                display: flex; 
+                justify-content: center; 
+                gap: 30px; 
+                margin-bottom: 15px;
+                
+                ">
+                    <div class="fragment"
+                        style="
+                        padding: 10px 20px; 
+                        background: rgba(0, 255, 255, 0.1); 
+                        border-radius: 10px; 
+                        border: 1px solid #00ffff;
+                        
+                        ">
+                        <p style="
+                        margin: 0; 
+                        font-size: 0.9em;
+                        ">
+                        Vertical: \( W = {\color{red}F} \cdot d \)</p>
+                    </div>
+                    <div class="fragment"
+                        style="
+                        padding: 10px 20px; 
+                        background: rgba(245, 158, 11, 0.1); 
+                        border-radius: 10px; 
+                        border: 1px solid #f59e0b;
+                        
+                        ">
+                        <p style="
+                        margin: 0; 
+                        font-size: 0.9em;
+                        
+                        ">
+                        Rampa: \( W = {\color{red}F} \cdot \text{sen}({\color{green}\theta}) \cdot d \)</p>
+                    </div>
+                </div>
+
+                <!-- El iframe con la simulación del plano inclinado -->
+                <div
+                    style="width: 100%; height: 70vh; border-radius: 15px; overflow: hidden; border: 1px solid #333; box-shadow: 0 0 20px rgba(0,0,0,0.8);">
+                    <iframe data-src="planoinclinadohtml/planoinc.html" width="100%" height="100%" style="border: none;"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <p style="
+                font-size: 0.6em; 
+                color: #6b7280; 
+                margin-top: 10px; 
+                text-align: center;
+                border-radius: 15px; box-shadow: 0 0 20px rgba(10, 233, 10, 0.3)
+                ">
+                    * Ajusta el ángulo y el rozamiento para ver cómo cambia la aceleración del bloque.
+                </p>
+            </section>
+
+            <!-- SECCIÓN 3: TRABAJO EN UN PLANO INCLINADO -->
+            <section 
+            data-background-color="#0a0d12"
+            data-transition="convex">
+
+                <!-- El iframe con la simulación del plano inclinado -->
+                <div
+                    style="width: 100%; height: 100vh; border-radius: 15px; overflow: hidden; border: 1px solid #333; box-shadow: 0 0 20px rgba(0,0,0,0.8);">
+                    <iframe data-src="planoinclinadohtml/planoinc.html" width="100%" height="100%"
+                        style="border-radius: 15px; box-shadow: 0 0 20px rgba(10, 233, 10, 0.3)" allowfullscreen>
+                    </iframe>
+                </div>
+
+                <p style="font-size: 0.6em; color: #6b7280; margin-top: 10px; text-align: center;">
+                    * Ajusta el ángulo y el rozamiento para ver cómo cambia la aceleración del bloque.
+                </p>
+            </section>
+
+            <!-- SECCIÓN 4: POTENCIA -->
+            <section 
+            data-auto-animate 
+            data-transition="convex" 
+            data-background-video="videos/EnergiaPotencial.mp4"
+            data-background-video-loop data-background-video-muted data-background-opacity="0.25"
+            data-background-color="#0a0d12
+            data-background-color="#0a0d12
+            >
+                <h2 style="
+                font-size: 60px;
+                color: #04e07a; 
+                font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serifS; 
+                margin-bottom: 30px;">
+                
+                    Potencia: La Rapidez del Trabajo
+                </h2>
+
+                <div style="
+                display: flex; 
+                justify-content: center; 
+                align-items:center; 
+                gap: 40px; 
+                height: 60vh;
+                background-color: #ef444400;
+
+                ">
+                    <!-- Columna Izquierda: Explicación y Fórmula -->
+                    <div style="
+                    flex: 1; 
+                    display: flex; 
+                    flex-direction: column; 
+                    justify-content: center; 
+                    text-align: left;
+                    padding-top: 15%;
+                    
+
+                    ">
+                        <p class="fragment" data-fragment-index="1" style="
+                        font-size: 25px; 
+                        color: #e40606;
+                        font-size: 25px;
+                        ">
+                            El trabajo no nos dice <em style="color: #04e07a;">qué tan rápido</em> se hace algo. Para eso existe la
+                            <strong style="color: #04e07a;">Potencia.</strong>
+                        </p>
+                        <p class="fragment" data-fragment-index="2" style="
+                        font-size: 23px; 
+                        color: #0426e2; 
+                        margin-top: 10px;
+                        ">
+                            Un motor más potente hace el mismo trabajo en menos tiempo, o más trabajo en el mismo
+                            tiempo.
+                        </p>
+
+            <!-- Fórmula de Potencia -->
+                        <div class="fragment" data-fragment-index="3" style="
+            font-size: 25px;
+             margin-top: 10px; 
+             padding: 20px; 
+             background: rgba(0, 255, 255, 0.1); 
+             border-radius: 15px; 
+             border: 2px dotted #00ffff; 
+             text-align: center;
+             
+             ">
+                            <p style="margin: 0; 
+                            font-size: 20px; 
+                            color: #1433e7;
+                            ">
+
+                                 Potencia</p>
+
+                            <p style="margin: 10px 0 0 0; 
+                            font-size: 35px; 
+                            color: #d80202;
+                            ">
+                                \[ {\color{cyan}P} = \frac{W}{t} \]
+                            </p>
+                        </div>
+
+                        <p class="fragment" 
+                        data-fragment-index="4"
+                            style="
+                            font-size: 15px; 
+                            color: #f59e0b; 
+                            margin-top: 20px; 
+                            text-align: center;
+                            ">
+                            *Su unidad es el <strong style="color: #44efef;">Watt (W)</strong>, que equivale a 1 Joule por segundo <strong style="color: #44efef;">(J/s)</strong>.
+                        </p>
+                    </div>
+
+<!-- Columna Derecha: Visualización -->
+                    <div style="
+                    flex: 1; display: flex; 
+                    flex-direction: column; 
+                    justify-content: center; 
+                    align-items: center;
+                    ">
+
+        <!-- Transbordador Espacial (Imagen conceptual) -->
+                        <div class="fragment" 
+                        data-fragment-index="1" 
+                        style="
+                        text-align: center; 
+                        margin-bottom: 20px;
+                        background-color: #44efef00;
+
+                        ">
+                            <img src="imagenes/cohete.png"
+                                alt="Transbordador Espacial"
+                                style="
+                                max-height: 35vh; 
+                                width: auto;
+                                border-radius: 10px; 
+                                box-shadow: 0 0 20px rgba(0,0,0,0.8);
+
+                                ">
+                            <p style="
+                            font-size: 24px; 
+                            color: #08e025; 
+                            margin-top: 10px;
+                            ">
+                                Los motores del transbordador generan <strong style="color: #dd0505;">33,000 MW</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            
+            <section>
+    <!-- SECCIÓN 5.1: ENERGÍA POTENCIAL (Teoría) -->
+            <section 
+            data-background-color="#0a0d12"
+            data-transition="convex"
+
+            >
+                <h2 style="
+                color: #00ffff; 
+                font-family: 'Orbitron', sans-serif; 
+                margin-bottom: 20px;
+
+                ">
+                    Energía Potencial <strong style="color: #507cf7;">Gravitacional</strong> 
+                </h2>
+
+                <div style="
+                display: flex; 
+                justify-content: center; 
+                align-items: center; 
+                gap: 40px; 
+                margin-top: 30px;
+                
+                ">
+                    <!-- Texto explicativo -->
+                    <div style="
+                    flex: 1; 
+                    text-align: 
+                    left;">
+                        <p class="fragment"
+                           style="font-size: 30px;
+                           
+                           ">
+                            Un objeto puede almacenar energía debido a su <strong style="color: #e00421;">posición</strong>.</p>
+                        <p class="fragment" 
+                        style="
+                        font-size: 30px;
+                        margin-top: 15px;
+                        ">
+                            Cuando elevamos un objeto contra la gravedad, realizamos un trabajo sobre él. Ese trabajo se almacena como <strong style="color: #0426e2;">Energía Potencial (EP)</strong>.
+                        </p>
+                        <p class="fragment" 
+                        style="
+                        font-size: 30px;
+                        margin-top: 15px; 
+                        color: #f59e0b;
+                        
+                        ">
+                            La cantidad de energía depende de la masa, la gravedad y la altura a la que se encuentre.
+                        </p>
+                    </div>
+
+                    <!-- Fórmula -->
+                    <div style="flex: 1; display: flex; justify-content: center;">
+                        <div class="fragment" style="padding: 40px; background: rgba(245, 158, 11, 0.1); border-radius: 15px; border: 2px solid #f59e0b; text-align: center;">
+                            <p style="
+                                margin: 0; 
+                                font-size: 1em; 
+                                color: #e91b36;
+                                
+                                ">
+                                Energía Potencial</p>
+                            <p style="margin: 10px 0 0 0; font-size: 2em; color: #fff;">
+                                \[ EP = mgh \]
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                
+            
+                
+                
+            </section>
+
+            <!-- SECCIÓN 5.2: SIMULACIÓN DEL PILÓN (Interactivo) -->
+            <section 
+            data-background-color="#0a0d12"
+            data-transition="convex"
+            
+            >
+                <h2 style="
+                color: #00ffff; 
+                font-family: 'Orbitron', sans-serif; 
+                margin-bottom: 10px;
+                font-size: 30px;
+                
+                ">
+                    Transformación de Energía
+                </h2>
+                <p style="
+                font-size: 25px; 
+                color: #aaa; 
+                text-align: center; 
+                margin-bottom: 10px;
+                
+                ">
+                    Observa cómo la <strong style="color: #6ab910;">Energía Potencial (EP)</strong>  del pilón<br> 
+                    se convierte en <strong style="color: #0426e2;">Energía Cinética (EC)</strong>  al caer.
+                </p>
+
+<!-- Iframe con la simulación del pilón -->
+                <div 
+                style="
+                width: 100%; 
+                height: 73vh; 
+                border-radius: 15px; 
+                overflow: hidden; 
+                border: 1px solid #333; 
+                box-shadow: 0 0 20px rgba(224, 21, 21, 0.8);
+                
+                ">
+                    <iframe 
+                        data-src="pilon/pilon.html" 
+                        width="100%" 
+                        height="100%" 
+                        style="border: none;"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </section>
+
+            
+
+            </section>
+            
+            <section>
+    <!-- SECCIÓN 6: ENERGÍA CINÉTICA -->
+            <section 
+            data-background-color="#0a0d12"
+            data-transition="convex"
+            >
+
+                <h2 style="
+                font-size: 40px;
+                color: #00ffff; 
+                font-family: 'Orbitron', 
+                sans-serif; 
+                margin-bottom: 20px;
+                
+                ">
+                    Energía Cinética: La Energía del Movimiento
+                </h2>
+
+                <div style="
+                font-size: 30px;
+                display: flex; 
+                justify-content: center; 
+                align-items: center; 
+                gap: 50px; 
+                height: 60vh;
+                margin-top: 9%;
+                
+                ">
+                    
+        <!-- Columna Izquierda: Texto y Fórmula -->
+                    <div style="
+                    font-size: 25px;
+                    flex: 1; 
+                    text-align: left; 
+                    padding: 20px;
+                    ">
+                        <p class="fragment" data-fragment-index="1" 
+                        style="
+                        font-size: 25px; 
+                        color: #e0e0e0;
+                        
+                        
+                        ">
+                            Si un objeto está en movimiento, es capaz de efectuar trabajo. Decimos que tiene <strong style="color: #00ffff;"
+                            >Energía Cinética (EC)</strong>.
+                        </p>
+                        <p class="fragment" data-fragment-index="2" 
+                        style="
+                        font-size: 25px; 
+                        color: #e0e0e0; 
+                        margin-top: 15px;
+                        
+                        ">
+                            Esta energía depende de dos factores: la <strong style="color: #00ffff;">masa</strong> del objeto y su <strong style="color: #00ffff;">rapidez</strong> al cuadrado.
+                        </p>
+
+                        <!-- Fórmulas que aparecen paso a paso -->
+                        <div class="fragment" 
+                        data-fragment-index="3" 
+                        style="
+                        font-size: 25px;
+                        margin-top: 30px; 
+                        padding: 20px; 
+                        background: rgba(16, 185, 129, 0.1); 
+                        border-radius: 15px; 
+                        border: 2px solid #10b981; 
+                        text-align: center;
+                        box-shadow: #1433e7 0px 0px 20px 0px;
+                        
+                        ">
+                            <p style="
+                            margin: 0;
+                            font-size: 20px;
+                            color: #aaa;
+                            
+                            ">
+                            Fórmula de Energía Cinética</p>
+                            <p style="
+                            margin: 10px 0 0 0; 
+                            font-size: 1.8em; 
+                            color: #39f3ea;
+                            
+                            ">
+                                \[ EC = \frac{1}{2}mv^2 \]
+                            </p>
+                        </div>
+
+                        <p class="fragment" 
+                        data-fragment-index="4" 
+                        style="
+                        font-size: 20px; 
+                        color: #f59e0b; 
+                        margin-top: 20px; 
+                        text-align: center;
+                        
+                        ">
+                            ¡Ojo! Como la rapidez está al cuadrado, si duplicas la velocidad, la energía se <strong>cuadruplica</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Columna Derecha: Ejemplo visual (Arquero) -->
+                    <div 
+                    style="
+                    flex: 1; 
+                    display: flex; 
+                    justify-content: center; 
+                    align-items: center;
+                    
+                    ">
+                        <div class="fragment" data-fragment-index="1" 
+                        style="
+                        text-align: center;
+                        
+                        ">
+                        <!-- Icono/Ilustración conceptual de un arco y flecha -->
+                            <div 
+                            style="font-size: 200px; 
+                            text-shadow: 0 0 20px rgba(0,255,255,0.5);
+                            ">
+                            🏹
+                            </div>
+                            <p 
+                            style="
+                            font-size: 0.8em; 
+                            color: #fa0c0c; 
+                            margin-top: 10px; 
+                            max-width: 250px;
+                            
+                            ">
+                                La energía potencial del arco tenso se transforma en energía cinética de la flecha al soltarla.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+    <!-- SECCIÓN 7.1: TEORÍA DE LA CONSERVACIÓN -->
+            <section 
+            data-background-color="#0a0d12"
+            data-transition="convex"
+            
+            
+            >
+                <h2 
+                style="
+                font-size: 40px;
+                color: #00ffff; 
+                font-family: 'Orbitron', sans-serif; 
+                margin-bottom: 20px;
+                text-shadow: #1433e7 20px 20px 20px 20px;
+                ">
+                    Conservación de la Energía Mecánica
+                </h2>
+
+                <div 
+                style="
+                display: flex; 
+                justify-content: center; 
+                align-items: center; 
+                gap: 40px; 
+                margin-top: 30px;
+                
+                ">
+                <!-- Columna de Texto -->
+                    <div 
+                    style="flex: 1; 
+                    text-align: left;
+                    ">
+                        <p 
+                        class="fragment"
+                        style="
+                        font-size: 25px;
+                        
+                        ">
+                        Siempre que se realiza trabajo, la energía cambia de forma.</p>
+                        <p 
+                        class="fragment" 
+                        style="margin-top: 15px;
+                        
+                        font-size: 25px;
+                        
+                        ">
+                            La energía potencial se puede transformar en energía cinética, y viceversa. 
+                        </p>
+                        <p 
+                        class="fragment" 
+                        style="margin-top: 15px; 
+                        color: #00ffff;
+                        font-size: 25px;
+                        
+                        ">
+                            Si no hay fuerzas disipativas (como el rozamiento), la <strong style="color: #fc0e0e;">Energía Mecánica Total</strong> del sistema permanece constante.
+                        </p>
+                    </div>
+
+                    <!-- Columna de Fórmula -->
+                    <div 
+                    style="flex: 1; 
+                    display: flex; 
+                    justify-content: center;
+                    
+                    ">
+                        <div 
+                        class="fragment" 
+                        style="padding: 10px; 
+                        background: rgba(0, 255, 255, 0.1); 
+                        border-radius: 15px; 
+                        border: 2px solid #00ffff; 
+                        text-align: center;
+                        box-shadow: #0426e2 0px 0px 20px 0px;
+                        
+                        ">
+                            <p 
+                            style="margin: 0; 
+                            font-size: 40px; 
+                            color: #fff;
+                            
+                            ">
+                                \[ {\color{red}E_{total}} = EP + EC = \text{constante} \]
+                            </p>
+                            <p style="
+                            margin: 15px 0 0 0; 
+                            font-size: 0.9em; 
+                            color: #c45656;
+                            ">
+                                \[ mgh_{inicial} = \frac{1}{2}mv^2_{final} \]
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 7.2: SIMULACIÓN DEL PÉNDULO -->
+            <section 
+            data-background-color="#0a0d12" 
+            data-transition="convex">
+                <h2 
+                style="
+                font-size: 40px;
+                color: #00ffff; 
+                font-family: 'Orbitron', sans-serif; 
+                margin-bottom: 10px;
+
+                
+                ">
+                    El Péndulo Simple
+                </h2>
+                <p 
+                style="
+                font-size: 20px; 
+                color: #aaa; 
+                text-align: center; 
+                margin-bottom: 20px;
+                ">
+                    La Energía Total no cambia, mientras la EP y la EC fluctúan.
+                </p>
+
+                <!-- Iframe con el péndulo -->
+                <div 
+                style="width: 100%; 
+                height: 60vh; 
+                border-radius: 15px; 
+                overflow: hidden; 
+                border: 1px solid #333; 
+                box-shadow: 0 0 20px rgba(228, 31, 31, 0.8);
+                
+                ">
+                    <iframe 
+                        data-src="pendulo/pendulo.html" 
+                        width="100%" 
+                        height="100%" 
+                        style="border: none;"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </section>
+
+
+            </section>
+
+
+            <section data-background-video="videos/FondoMalla.mp4">
+                <div>
+                    <div>
+                        <p>
+                        <ol style="
+                        display: flex;
+                        font-size: 120%;
+                        list-style-type: none;
+                        gap: 20%;
+                        ">
+                            <li class="fragment">\[{\color{red}\vec{F}}=m\vec{a}\]</li>
+                            <li class="fragment">\[\vec{F}=m\vec{a}\]</li>
+                            <li class="fragment">\[\vec{F}=m\vec{a}\]</li>
+                        </ol>
+
+                    </div>
+
+                    <div style="width: 100%; height: 65vh; margin-top: 20px;">
+                        <iframe data-src="creative-black-hole/dist/index.html" width="100%" height="100%"
+                            style="border-radius: 15px; box-shadow: 0 0 20px rgba(10, 233, 10, 0.3);" allowfullscreen>
+                        </iframe>
+                    </div>
+
+
+
+                    <!-- prettier-ignore -->
+
+
+            </section>
+
+            <section>
+                <a href="https://revealjs.com">
+                    <img src="https://static.slid.es/reveal/logo-v1/reveal-white-text.svg" alt="reveal.js logo"
+                        style="height: 180px; margin: 0 auto 4rem auto; background: transparent" class="demo-logo" />
+                </a>
+                <h3>The HTML Presentation Framework</h3>
+                <p>
+                    <small>Created by <a href="http://hakim.se">Hakim El Hattab</a> and
+                        <a href="https://github.com/hakimel/reveal.js/graphs/contributors">contributors</a></small>
+                </p>
+            </section>
+
+            <section>
+                <h2>Hello There</h2>
+                <p>
+                    reveal.js enables you to create beautiful interactive slide decks using HTML. This
+                    presentation will show you examples of what it can do.
+                </p>
+            </section>
+
+            <!-- Example of nested vertical slides -->
+            <section>
+                <section>
+                    <h2>Vertical Slides</h2>
+                    <p>Slides can be nested inside of each other.</p>
+                    <p>Use the <em>Space</em> key to navigate through all slides.</p>
+                    <br />
+                    <a href="#/2/1" class="navigate-down">
+                        <img class="r-frame" style="background: rgba(255, 255, 255, 0.1)" width="178" height="238"
+                            data-src="https://static.slid.es/reveal/arrow.png" alt="Down arrow" />
+                    </a>
+                </section>
+                <section>
+                    <h2>Basement Level 1</h2>
+                    <p>
+                        Nested slides are useful for adding additional detail underneath a high level
+                        horizontal slide.
+                    </p>
+                </section>
+                <section>
+                    <h2>Basement Level 2</h2>
+                    <p>That's it, time to go back up.</p>
+                    <br />
+                    <a href="#/2">
+                        <img class="r-frame" style="background: rgba(255, 255, 255, 0.1); transform: rotate(180deg)"
+                            width="178" height="238" data-src="https://static.slid.es/reveal/arrow.png"
+                            alt="Up arrow" />
+                    </a>
+                </section>
+            </section>
+
+            <section>
+                <h2>Slides</h2>
+                <p>
+                    Not a coder? Not a problem. There's a fully-featured visual editor for authoring these,
+                    try it out at <a href="https://slides.com" target="_blank">https://slides.com</a>.
+                </p>
+            </section>
+
+            <section data-visibility="hidden">
+                <h2>Hidden Slides</h2>
+                <p>
+                    This slide is visible in the source, but hidden when the presentation is viewed. You can
+                    show all hidden slides by setting the `showHiddenSlides` config option to `true`.
+                </p>
+            </section>
+
+            <section data-auto-animate>
+                <h2 data-id="code-title">Pretty Code</h2>
+                <pre data-id="code-animation"><code class="hljs javascript" data-trim data-line-numbers>
+						import { useState } from 'react';
+
+						function Example() {
+						  const [count, setCount] = useState(0);
+
+						  return (
+
+							  ...
+
+						  );
+						}
+					</code></pre>
+                <p>
+                    Code syntax highlighting courtesy of
+                    <a href="https://highlightjs.org/usage/">highlight.js</a>.
+                </p>
+            </section>
+
+            <section data-auto-animate>
+                <h2 data-id="code-title">With Animations</h2>
+                <pre data-id="code-animation"><code class="hljs javascript" data-trim data-line-numbers="|4,8-11|17|22-24"><script type="text/template">
+						import { useState } from 'react';
+
+						function Example() {
+						  const [count, setCount] = useState(0);
+
+						  return (
+						    <div>
+						      <p>You clicked {count} times</p>
+						      <button onClick={() => setCount(count + 1)}>
+						        Click me
+						      </button>
+						    </div>
+						  );
+						}
+
+						function SecondExample() {
+						  const [count, setCount] = useState(0);
+
+						  return (
+						    <div>
+						      <p>You clicked {count} times</p>
+						      <button onClick={() => setCount(count + 1)}>
+						        Click me
+						      </button>
+						    </div>
+						  );
+						}
+					</script></code></pre>
+            </section>
+
+            <section>
+                <h2>Point of View</h2>
+                <p>Press <strong>ESC</strong> to enter the slide overview.</p>
+                <p>
+                    Hold down the <strong>alt</strong> key (<strong>ctrl</strong> in Linux) and click on any
+                    element to zoom towards it using <a href="http://lab.hakim.se/zoom-js">zoom.js</a>.
+                    Click again to zoom back out.
+                </p>
+                <p>(NOTE: Use ctrl + click in Linux.)</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-easing="cubic-bezier(0.770, 0.000, 0.175, 1.000)">
+                <h2>Auto-Animate</h2>
+                <p>
+                    Automatically animate matching elements across slides with
+                    <a href="https://revealjs.com/auto-animate/">Auto-Animate</a>.
+                </p>
+                <div class="r-hstack justify-center">
+                    <div data-id="box1"
+                        style="background: #999; width: 50px; height: 50px; margin: 10px; border-radius: 5px"></div>
+                    <div data-id="box2"
+                        style="background: #999; width: 50px; height: 50px; margin: 10px; border-radius: 5px"></div>
+                    <div data-id="box3"
+                        style="background: #999; width: 50px; height: 50px; margin: 10px; border-radius: 5px"></div>
+                </div>
+            </section>
+            <section data-auto-animate data-auto-animate-easing="cubic-bezier(0.770, 0.000, 0.175, 1.000)">
+                <div class="r-hstack justify-center">
+                    <div data-id="box1" data-auto-animate-delay="0"
+                        style="background: cyan; width: 150px; height: 100px; margin: 10px"></div>
+                    <div data-id="box2" data-auto-animate-delay="0.1"
+                        style="background: magenta; width: 150px; height: 100px; margin: 10px"></div>
+                    <div data-id="box3" data-auto-animate-delay="0.2"
+                        style="background: yellow; width: 150px; height: 100px; margin: 10px"></div>
+                </div>
+                <h2 style="margin-top: 20px">Auto-Animate</h2>
+            </section>
+            <section data-auto-animate data-auto-animate-easing="cubic-bezier(0.770, 0.000, 0.175, 1.000)">
+                <div class="r-stack">
+                    <div data-id="box1" style="background: cyan; width: 300px; height: 300px"></div>
+                    <div data-id="box2" style="background: magenta; width: 200px; height: 200px"></div>
+                    <div data-id="box3" style="background: yellow; width: 100px; height: 100px"></div>
+                </div>
+                <h2 style="margin-top: 20px">Auto-Animate</h2>
+            </section>
+
+            <section>
+                <h2>Touch Optimized</h2>
+                <p>
+                    Presentations look great on touch devices, like mobile phones and tablets. Simply swipe
+                    through your slides.
+                </p>
+            </section>
+
+            <section data-markdown>
+                <script type="text/template">
+						## Markdown Support
+
+						Write content using inline or external Markdown.
+						Instructions and more info available in the [docs](https://revealjs.com/markdown/).
+
+						```html []
+						<section data-markdown>
+						  ## Markdown Support
+
+						  Write content using inline or external Markdown.
+						  Instructions and more info available in the [docs](https://revealjs.com/markdown/).
+						</section>
+						```
+					</script>
+            </section>
+
+            <section>
+                <h2>Lightbox</h2>
+                Turn any element into a <a href="https://revealjs.com/lightbox/">lightbox</a> using
+                <strong>data‑preview‑image</strong> & <strong>data‑preview‑video</strong>.
+                <div class="r-hstack" style="gap: 2rem;">
+                    <div>
+                        <pre style="font-size: 12px; width: 100%"><code class="html" data-trim>
+								&lt;img src="image.png" data-preview-image="image.png"&gt;
+							</code></pre>
+                        <img src="https://static.slid.es/logo/v2/slides-symbol-1024x1024.png" height="100"
+                            data-preview-image>
+                    </div>
+                    <div>
+                        <pre style="font-size: 12px; width: 100%"><code class="html" data-trim>
+								&lt;img src="video.png" data-preview-video="video.mp4"&gt;
+							</code></pre>
+                        <img src="https://static.slid.es/site/homepage/v1/homepage-video-editor.png" height="100"
+                            data-preview-video="https://static.slid.es/site/homepage/v1/homepage-video-editor.mp4">
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <p>Add the <code>r-fit-text</code> class to auto-size text</p>
+                <h2 class="r-fit-text">FIT TEXT</h2>
+            </section>
+
+            <section>
+                <section id="fragments">
+                    <h2>Fragments</h2>
+                    <p>Hit the next arrow...</p>
+                    <p class="fragment">... to step through ...</p>
+                    <p>
+                        <span class="fragment">... a</span> <span class="fragment">fragmented</span>
+                        <span class="fragment">slide.</span>
+                    </p>
+
+                    <aside class="notes">
+                        This slide has fragments which are also stepped through in the notes window.
+                    </aside>
+                </section>
+                <section>
+                    <h2>Fragment Styles</h2>
+                    <p>There's different types of fragments, like:</p>
+                    <p class="fragment grow">grow</p>
+                    <p class="fragment shrink">shrink</p>
+                    <p class="fragment fade-out">fade-out</p>
+                    <p>
+                        <span style="display: inline-block" class="fragment fade-right">fade-right, </span>
+                        <span style="display: inline-block" class="fragment fade-up">up, </span>
+                        <span style="display: inline-block" class="fragment fade-down">down, </span>
+                        <span style="display: inline-block" class="fragment fade-left">left</span>
+                    </p>
+                    <p class="fragment fade-in-then-out">fade-in-then-out</p>
+                    <p class="fragment fade-in-then-semi-out">fade-in-then-semi-out</p>
+                    <p>
+                        Highlight <span class="fragment highlight-red">red</span>
+                        <span class="fragment highlight-blue">blue</span>
+                        <span class="fragment highlight-green">green</span>
+                    </p>
+                </section>
+            </section>
+
+            <section id="transitions">
+                <h2>Transition Styles</h2>
+                <p>
+                    You can select from different transitions, like: <br />
+                    <a href="?transition=none#/transitions">None</a> -
+                    <a href="?transition=fade#/transitions">Fade</a> -
+                    <a href="?transition=slide#/transitions">Slide</a> -
+                    <a href="?transition=convex#/transitions">Convex</a> -
+                    <a href="?transition=concave#/transitions">Concave</a> -
+                    <a href="?transition=zoom#/transitions">Zoom</a>
+                </p>
+            </section>
+
+            <section id="themes">
+                <h2>Themes</h2>
+                <p>
+                    reveal.js comes with a few themes built in: <br />
+                    <!-- Hacks to swap themes after the page has loaded. Not flexible and only intended for the reveal.js demo deck. -->
+                    <a href="#/themes"
+                        onclick="document.getElementById('theme').setAttribute('href','dist/theme/black.css'); return false;">Black
+                        (default)</a>
+                    -
+                    <a href="#/themes"
+                        onclick="document.getElementById('theme').setAttribute('href','dist/theme/white.css'); return false;">White</a>
+                    -
+                    <a href="#/themes"
+                        onclick="document.getElementById('theme').setAttribute('href','dist/theme/league.css'); return false;">League</a>
+                    -
+                    <a href="#/themes"
+                        onclick="document.getElementById('theme').setAttribute('href','dist/theme/sky.css'); return false;">Sky</a>
+                    -
+                    <a href="#/themes"
+                        onclick="document.getElementById('theme').setAttribute('href','dist/theme/beige.css'); return false;">Beige</a>
+                    -
+                    <a href="#/themes"
+                        onclick="document.getElementById('theme').setAttribute('href','dist/theme/simple.css'); return false;">Simple</a>
+                    <br />
+                    <a href="#/themes"
+                        onclick="document.getElementById('theme').setAttribute('href','dist/theme/serif.css'); return false;">Serif</a>
+                    -
+                    <a href="#/themes"
+                        onclick="document.getElementById('theme').setAttribute('href','dist/theme/blood.css'); return false;">Blood</a>
+                    -
+                    <a href="#/themes"
+                        onclick="document.getElementById('theme').setAttribute('href','dist/theme/night.css'); return false;">Night</a>
+                    -
+                    <a href="#/themes"
+                        onclick="document.getElementById('theme').setAttribute('href','dist/theme/moon.css'); return false;">Moon</a>
+                    -
+                    <a href="#/themes"
+                        onclick="document.getElementById('theme').setAttribute('href','dist/theme/solarized.css'); return false;">Solarized</a>
+                </p>
+            </section>
+
+            <section>
+                <section data-background="#dddddd">
+                    <h2>Slide Backgrounds</h2>
+                    <p>
+                        Set <code>data-background="#dddddd"</code> on a slide to change the background color.
+                        All CSS color formats are supported.
+                    </p>
+                    <a href="#" class="navigate-down">
+                        <img class="r-frame" style="background: rgba(255, 255, 255, 0.1)" width="178" height="238"
+                            data-src="https://static.slid.es/reveal/arrow.png" alt="Down arrow" />
+                    </a>
+                </section>
+                <section data-background-gradient="linear-gradient(to bottom, #283b95, #17b2c3)">
+                    <h2>Gradient Backgrounds</h2>
+                    <pre><code class="hljs html wrap">&lt;section data-background-gradient=
+							"linear-gradient(to bottom, #ddd, #191919)"&gt;</code></pre>
+                </section>
+                <section data-background="https://static.slid.es/reveal/image-placeholder.png">
+                    <h2>Image Backgrounds</h2>
+                    <pre><code class="hljs html">&lt;section data-background="image.png"&gt;</code></pre>
+                </section>
+                <section data-background="https://static.slid.es/reveal/image-placeholder.png"
+                    data-background-repeat="repeat" data-background-size="100px">
+                    <h2>Tiled Backgrounds</h2>
+                    <pre><code class="hljs html" style="word-wrap: break-word;">&lt;section data-background="image.png" data-background-repeat="repeat" data-background-size="100px"&gt;</code></pre>
+                </section>
+                <section data-background-video="https://static.slid.es/site/homepage/v1/homepage-video-editor.mp4"
+                    data-background-color="#000000">
+                    <div style="background-color: rgba(0, 0, 0, 0.9); color: #fff; padding: 20px">
+                        <h2>Video Backgrounds</h2>
+                        <pre><code class="hljs html" style="word-wrap: break-word;">&lt;section data-background-video="video.mp4,video.webm"&gt;</code></pre>
+                    </div>
+                </section>
+                <section data-background="http://i.giphy.com/90F8aUepslB84.gif">
+                    <h2>... and GIFs!</h2>
+                </section>
+            </section>
+
+            <section data-transition="slide" data-background="#4d7e65" data-background-transition="zoom">
+                <h2>Background Transitions</h2>
+                <p>
+                    Different background transitions are available via the backgroundTransition option. This
+                    one's called "zoom".
+                </p>
+                <pre><code class="hljs javascript">Reveal.configure({ backgroundTransition: 'zoom' })</code></pre>
+            </section>
+
+            <section data-transition="slide" data-background="#b5533c" data-background-transition="zoom">
+                <h2>Background Transitions</h2>
+                <p>You can override background transitions per-slide.</p>
+                <pre><code class="hljs html" style="word-wrap: break-word;">&lt;section data-background-transition="zoom"&gt;</code></pre>
+            </section>
+
+            <section data-background-iframe="https://hakim.se" data-background-interactive>
+                <div style="
+							position: absolute;
+							width: 40%;
+							right: 0;
+							box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5), 0 5px 25px rgba(0, 0, 0, 0.2);
+							background-color: rgba(0, 0, 0, 0.9);
+							color: #fff;
+							padding: 20px;
+							font-size: 20px;
+							text-align: left;
+						">
+                    <h2>Iframe Backgrounds</h2>
+                    <p>
+                        Since reveal.js runs on the web, you can easily embed other web content. Try
+                        interacting with the page in the background.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Marvelous List</h2>
+                <ul>
+                    <li>No order here</li>
+                    <li>Or here</li>
+                    <li>Or here</li>
+                    <li>Or here</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Fantastic Ordered List</h2>
+                <ol>
+                    <li>One is smaller than...</li>
+                    <li>Two is smaller than...</li>
+                    <li>Three!</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Tabular Tables</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Value</th>
+                            <th>Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Apples</td>
+                            <td>$1</td>
+                            <td>7</td>
+                        </tr>
+                        <tr>
+                            <td>Lemonade</td>
+                            <td>$2</td>
+                            <td>18</td>
+                        </tr>
+                        <tr>
+                            <td>Bread</td>
+                            <td>$3</td>
+                            <td>2</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section>
+                <h2>Clever Quotes</h2>
+                <p>
+                    These guys come in two forms, inline:
+                    <q
+                        cite="http://searchservervirtualization.techtarget.com/definition/Our-Favorite-Technology-Quotations">The
+                        nice thing about standards is that there are so many to choose from</q>
+                    and block:
+                </p>
+                <blockquote
+                    cite="http://searchservervirtualization.techtarget.com/definition/Our-Favorite-Technology-Quotations">
+                    &ldquo;For years there has been a theory that millions of monkeys typing at random on
+                    millions of typewriters would reproduce the entire works of Shakespeare. The Internet
+                    has proven this theory to be untrue.&rdquo;
+                </blockquote>
+            </section>
+
+            <section>
+                <h2>Intergalactic Interconnections</h2>
+                <p>
+                    You can link between slides internally,
+                    <a href="#/2/3">like this</a>.
+                </p>
+            </section>
+
+            <section>
+                <h2>Speaker View</h2>
+                <p>
+                    There's a <a href="https://revealjs.com/speaker-view/">speaker view</a>. It includes a
+                    timer, preview of the upcoming slide as well as your speaker notes.
+                </p>
+                <p>Press the <em>S</em> key to try it out.</p>
+
+                <aside class="notes">
+                    Oh hey, these are some notes. They'll be hidden in your presentation, but you can see
+                    them if you open the speaker notes window (hit 's' on your keyboard).
+                </aside>
+            </section>
+
+            <section>
+                <h2>Export to PDF</h2>
+                <p>
+                    Presentations can be <a href="https://revealjs.com/pdf-export/">exported to PDF</a>,
+                    here's an example:
+                </p>
+                <iframe data-src="https://www.slideshare.net/slideshow/embed_code/42840540" width="445" height="355"
+                    frameborder="0" marginwidth="0" marginheight="0" scrolling="no"
+                    style="border: 3px solid #666; margin-bottom: 5px; max-width: 100%" allowfullscreen>
+                </iframe>
+            </section>
+
+            <section>
+                <h2>Global State</h2>
+                <p>
+                    Set <code>data-state="something"</code> on a slide and <code>"something"</code>
+                    will be added as a class to the document element when the slide is open. This lets you
+                    apply broader style changes, like switching the page background.
+                </p>
+            </section>
+
+            <section data-state="customevent">
+                <h2>State Events</h2>
+                <p>
+                    Additionally custom events can be triggered on a per slide basis by binding to the
+                    <code>data-state</code> name.
+                </p>
+                <pre><code class="javascript" data-trim contenteditable style="font-size: 18px;">
+Reveal.on( 'customevent', function() {
+	console.log( '"customevent" has fired' );
+} );
+					</code></pre>
+            </section>
+
+            <section>
+                <h2>Take a Moment</h2>
+                <p>
+                    Press B or . on your keyboard to pause the presentation. This is helpful when you're on
+                    stage and want to take distracting slides off the screen.
+                </p>
+            </section>
+
+            <section>
+                <h2>Much more</h2>
+                <ul>
+                    <li>Right-to-left support</li>
+                    <li><a href="https://revealjs.com/api/">Extensive JavaScript API</a></li>
+                    <li><a href="https://revealjs.com/auto-slide/">Auto-progression</a></li>
+                    <li>
+                        <a href="https://revealjs.com/backgrounds/#parallax-background">Parallax backgrounds</a>
+                    </li>
+                    <li><a href="https://revealjs.com/keyboard/">Custom keyboard bindings</a></li>
+                </ul>
+            </section>
+
+            <section style="text-align: left">
+                <h1>THE END</h1>
+                <p>
+                    - <a href="https://slides.com">Try the online editor</a> <br />
+                    - <a href="https://github.com/hakimel/reveal.js">Source code &amp; documentation</a>
+                </p>
+            </section>
+        </div>
+    </div>
+
+    <script src="dist/reveal.js"></script>
+    <script src="dist/plugin/zoom.js"></script>
+    <script src="dist/plugin/notes.js"></script>
+    <script src="dist/plugin/search.js"></script>
+    <script src="dist/plugin/markdown.js"></script>
+    <script src="dist/plugin/highlight.js"></script>
+    <script src="../dist/plugin/math.js"></script>
+    <script>
+        // Also available as an ES module, see: https://revealjs.com/initialization/
+        // import Reveal from 'reveal.js';
+        // import RevealZoom from 'reveal.js/plugin/zoom';
+        // import RevealNotes from 'reveal.js/plugin/notes';
+        // import RevealSearch from 'reveal.js/plugin/search';
+        // import RevealMarkdown from 'reveal.js/plugin/markdown';
+        // import RevealHighlight from 'reveal.js/plugin/highlight';
+
+        Reveal.initialize({
+            controls: true,
+            progress: true,
+            center: true,
+            hash: true,
+
+            // Learn about plugins: https://revealjs.com/plugins/
+            plugins: [RevealZoom, RevealNotes, RevealSearch, RevealMarkdown, RevealHighlight, RevealMath.MathJax4],
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,91 @@
+/* ============================================
+   ESTILOS GENERALES
+   ============================================ */
+.reveal .slides {
+    text-align: left;
+}
+
+.reveal h1, .reveal h2, .reveal h3 {
+    text-transform: capitalize;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.reveal p, .reveal li {
+    font-size: 0.9em;
+    line-height: 1.4;
+    color: #d9dd04;
+}
+
+/* ============================================
+   CLASES PERSONALIZADAS PARA DIAPOSITIVAS
+   ============================================ */
+
+/* Diapositiva de portada */
+.slide-portada {
+    background: linear-gradient(135deg, #0B1020 0%, #1a1a3e 100%);
+    text-align: center;
+    border-radius: 5%;
+}
+.slide-portada h1 {
+    color: #F0C75E;
+    font-size: 2.8em;
+    text-shadow: 0 0 20px rgba(240, 199, 94, 0.5);
+}
+.slide-portada h3 {
+    color: #9AA8B8;
+    font-style: italic;
+}
+
+/* Diapositiva de texto con fondo oscuro */
+.slide-texto {
+    background-color: #0B1020;
+    padding: 20px;
+}
+.slide-texto h2 {
+    color: #58C4DD;
+    border-bottom: 2px solid #F0C75E;
+    padding-bottom: 10px;
+}
+
+/* Diapositiva con resaltado especial */
+.slide-destacada {
+    background: radial-gradient(circle, #1a1a3e 0%, #0B1020 100%);
+}
+.slide-destacada h2 {
+    color: #F0C75E;
+}
+
+/* Diapositiva de video */
+.slide-video {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #000;
+}
+.slide-video video {
+    max-height: 80vh;
+    max-width: 100%;
+    outline: none;
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(88, 196, 221, 0.4);
+}
+
+/* Palabras clave resaltadas */
+.highlight {
+    color: #42affa;
+    font-weight: bold;
+}
+
+/* Ecuaciones */
+.ecuacion {
+    text-align: center;
+    font-size: 1.5em;
+    color: #F0C75E;
+    margin: 20px 0;
+}
+
+/* Ocultar reproductores de audio */
+audio {
+    display: none;
+}

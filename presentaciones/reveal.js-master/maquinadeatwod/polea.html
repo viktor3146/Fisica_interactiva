@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maquina de Atwood - Simulacion Interactiva</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="polea.css">
+
+    
+</head>
+
+<body>
+    <div class="background-grid"></div>
+    <div class="ambient-glow ambient-glow-1"></div>
+    <div class="ambient-glow ambient-glow-2"></div>
+
+    <div class="min-h-screen p-4 md:p-8">
+        <header class="text-center mb-8 fade-in">
+            <h1 class="title-font text-3xl md:text-5xl font-black mb-3 tracking-wider" style="color: var(--fg);">
+                MAQUINA DE ATWOOD
+            </h1>
+            <p class="text-lg md:text-xl" style="color: var(--muted);">
+                Simulacion interactiva de dinamica rotational
+            </p>
+        </header>
+
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-3 gap-6">
+            <!-- Panel de Control Izquierdo -->
+            <div class="glass-panel p-6 fade-in fade-in-delay-1">
+                <h2 class="title-font text-xl font-bold mb-6 flex items-center gap-3">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path d="M12 1v6m0 6v10M1 12h6m6 0h10" />
+                    </svg>
+                    Controles
+                </h2>
+
+                <!-- Masa 1 -->
+                <div class="mb-8">
+                    <div class="flex justify-between items-center mb-3">
+                        <label class="font-medium">Masa 1 (izquierda)</label>
+                        <span id="mass1Value" class="value-display">5.0 kg</span>
+                    </div>
+                    <input type="range" id="mass1" class="control-input" min="1" max="20" step="0.1" value="5">
+                </div>
+
+                <!-- Masa 2 -->
+                <div class="mb-8">
+                    <div class="flex justify-between items-center mb-3">
+                        <label class="font-medium">Masa 2 (derecha)</label>
+                        <span id="mass2Value" class="value-display">3.0 kg</span>
+                    </div>
+                    <input type="range" id="mass2" class="control-input" min="1" max="20" step="0.1" value="3">
+                </div>
+
+                <!-- Gravedad -->
+                <div class="mb-8">
+                    <div class="flex justify-between items-center mb-3">
+                        <label class="font-medium">Gravedad</label>
+                        <span id="gravityValue" class="value-display">9.81 m/s²</span>
+                    </div>
+                    <input type="range" id="gravity" class="control-input" min="1" max="20" step="0.1" value="9.81">
+                </div>
+
+                <!-- Longitud de Cuerda (NUEVO) -->
+                <div class="mb-8">
+                    <div class="flex justify-between items-center mb-3">
+                        <label class="font-medium">Longitud de Cuerda</label>
+                        <span id="ropeLengthValue" class="value-display">150 px</span>
+                    </div>
+                    <input type="range" id="ropeLength" class="control-input" min="80" max="300" step="10" value="150">
+                </div>
+
+                <!-- Botones -->
+                <div class="flex gap-3 mt-6">
+                    <button id="startBtn" class="btn-primary flex-1">Iniciar</button>
+                    <button id="resetBtn" class="btn-secondary flex-1">Reset</button>
+                </div>
+            </div>
+
+            <!-- Canvas de Simulación -->
+            <div class="lg:col-span-1 fade-in fade-in-delay-2">
+                <div id="canvas-container" class="glass-panel p-4 relative">
+                    <div class="glow-ring"></div>
+                    <canvas id="simulationCanvas"></canvas>
+                </div>
+            </div>
+
+            <!-- Panel de Resultados Derecho -->
+            <div class="glass-panel p-6 fade-in fade-in-delay-3">
+                <h2 class="title-font text-xl font-bold mb-6 flex items-center gap-3">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                    </svg>
+                    Resultados
+                </h2>
+
+                <div class="space-y-4">
+                    <div class="stat-card">
+                        <p class="text-sm mb-1" style="color: var(--muted);">Aceleracion del sistema</p>
+                        <p id="accelerationResult" class="title-font text-2xl font-bold" style="color: var(--accent);">
+                            2.45 m/s²</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <p class="text-sm mb-1" style="color: var(--muted);">Tension en la cuerda</p>
+                        <p id="tensionResult" class="title-font text-2xl font-bold" style="color: var(--accent);">36.79
+                            N</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <p class="text-sm mb-1" style="color: var(--muted);">Velocidad actual</p>
+                        <p id="velocityResult" class="title-font text-2xl font-bold" style="color: var(--accent);">0.00
+                            m/s</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <p class="text-sm mb-1" style="color: var(--muted);">Desplazamiento</p>
+                        <p id="displacementResult" class="title-font text-2xl font-bold" style="color: var(--accent);">
+                            0.00 m</p>
+                    </div>
+                </div>
+
+                <!-- Fórmulas -->
+                <div class="mt-8 p-4 rounded-xl"
+                    style="background: rgba(245, 158, 11, 0.05); border: 1px solid rgba(245, 158, 11, 0.2);">
+                    <h3 class="title-font text-sm font-bold mb-3" style="color: var(--accent);">Formulas aplicadas</h3>
+                    <div class="space-y-2 text-sm" style="color: var(--muted);">
+                        <p>a = |m₁ - m₂| × g / (m₁ + m₂)</p>
+                        <p>T = 2 × m₁ × m₂ × g / (m₁ + m₂)</p>
+                    </div>
+                </div>
+
+                <!-- Indicador de movimiento -->
+                <div class="mt-6 p-4 rounded-xl" style="background: var(--bg-secondary);">
+                    <p class="text-sm mb-2" style="color: var(--muted);">Direccion del movimiento</p>
+                    <div id="directionIndicator" class="flex items-center justify-center gap-4">
+                        <span id="mass1Arrow" class="text-2xl opacity-50">↓</span>
+                        <span class="text-sm" style="color: var(--muted);">vs</span>
+                        <span id="mass2Arrow" class="text-2xl opacity-50">↓</span>
+                    </div>
+                    <p id="directionText" class="text-center text-sm mt-2" style="color: var(--muted);">Masa 1 desciende
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="polea.js"></script>
+</body>
+
+</html>

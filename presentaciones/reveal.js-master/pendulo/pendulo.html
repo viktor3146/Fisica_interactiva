@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conservación de la Energía - Péndulo</title>
+    <link rel="stylesheet" href="pendulo.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Controles -->
+        <div class="controls">
+            <div class="control-group">
+                <label for="massInput">Masa (kg): <span id="massValue">2.0</span></label>
+                <input type="range" id="massInput" min="0.5" max="10" value="2" step="0.1">
+            </div>
+            <div class="control-group">
+                <label for="lengthInput">Longitud (m): <span id="lengthValue">2.0</span></label>
+                <input type="range" id="lengthInput" min="1" max="4" value="2" step="0.1">
+            </div>
+            <div class="control-group">
+                <label for="gravityInput">Gravedad (m/s²): <span id="gravityValue">9.81</span></label>
+                <input type="range" id="gravityInput" min="1" max="20" value="9.81" step="0.1">
+            </div>
+            <button id="actionBtn">Iniciar Movimiento</button>
+        </div>
+
+        <!-- Área de Dibujo -->
+        <div class="canvas-container">
+            <canvas id="simCanvas"></canvas>
+        </div>
+    </div>
+
+    <script src="pendulo.js"></script>
+</body>
+
+</html>
