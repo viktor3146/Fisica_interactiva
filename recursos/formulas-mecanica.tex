@@ -1,0 +1,480 @@
+% =====================================================================
+%  Fórmulas de Mecánica — FísicaLab
+%  Documento editable en LaTeX (compilar con pdflatex o latexmk -pdf)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Codificación, idioma y tipografía ------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noquoting]{babel}
+\usepackage{libertinus}
+\usepackage{microtype}
+
+% ---------- Geometría y diseño --------------------------------------
+\usepackage[a4paper,margin=14mm,headheight=16pt,headsep=6mm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array,tabularx,xltabular,longtable,multicol}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage[hidelinks]{hyperref}
+
+\addto\captionsspanish{\renewcommand{\contentsname}{Contenido}}
+
+% ---------- Paleta --------------------------------------------------
+\definecolor{navy}{HTML}{0E1430}
+\definecolor{indigo}{HTML}{4F46E5}
+\definecolor{cyanlab}{HTML}{0891B2}
+\definecolor{fuchsia}{HTML}{C026D3}
+\definecolor{ink}{HTML}{0F172A}
+\definecolor{muted}{HTML}{64748B}
+\definecolor{soft}{HTML}{F5F7FF}
+\definecolor{line}{HTML}{DBE3F0}
+
+\color{ink}
+
+% ---------- Encabezados y pies --------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{%
+  \sffamily\bfseries\textcolor{indigo}{FísicaLab}\quad
+  \textcolor{muted}{\small Fórmulas de Mecánica}}
+\fancyhead[R]{\sffamily\small\textcolor{muted}{\leftmark}}
+\fancyfoot[L]{\sffamily\scriptsize\textcolor{muted}{Cinemática · Dinámica · Energía}}
+\fancyfoot[R]{\sffamily\scriptsize\textcolor{muted}{Página \thepage\ de \pageref{LastPage}}}
+\renewcommand{\sectionmark}[1]{\markboth{\MakeUppercase{#1}}{}}
+
+% ---------- Formato de secciones ------------------------------------
+\titleformat{\section}
+  {\sffamily\bfseries\LARGE\color{navy}}
+  {}{0pt}{}
+  [\vspace{-2mm}{\color{indigo}\rule{\linewidth}{1.2pt}}]
+\titlespacing*{\section}{0pt}{7mm}{4mm}
+
+\titleformat{\subsection}
+  {\sffamily\bfseries\large\color{indigo}}
+  {}{0pt}{}
+\titlespacing*{\subsection}{0pt}{5mm}{2mm}
+
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+
+% ---------- Entorno de fórmulas -------------------------------------
+% Se usa \formulastable ... \end{xltabular}. La tabla larga se repite
+% automáticamente entre páginas y cada fórmula se edita en una línea.
+\newcommand{\formulastable}{%
+  \par\vspace{1mm}%
+  \renewcommand{\arraystretch}{1.65}%
+  \rowcolors{2}{white}{soft}%
+  \begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.49\linewidth} X@{}}%
+    \rowcolor{indigo!12}%
+    \textbf{\sffamily\footnotesize\color{navy}FÓRMULA} &
+    \textbf{\sffamily\footnotesize\color{navy}DESCRIPCIÓN Y VARIABLES}\\
+    \arrayrulecolor{line}\hline
+    \endfirsthead
+    \rowcolor{indigo!12}%
+    \textbf{\sffamily\footnotesize\color{navy}FÓRMULA} &
+    \textbf{\sffamily\footnotesize\color{navy}DESCRIPCIÓN Y VARIABLES}\\
+    \arrayrulecolor{line}\hline
+    \endhead
+    \arrayrulecolor{line}\hline
+    \endlastfoot
+}
+
+% Fila de fórmula. #1 = expresión matemática; #2 = descripción/variables.
+\newcommand{\f}[2]{\(\displaystyle #1\) & {\small #2}\\[1.5pt]}
+
+% Caja de idea clave.
+\newtcolorbox{ideabox}[1][]{%
+  enhanced, breakable,
+  colback=indigo!5, colframe=indigo!18,
+  boxrule=0.4pt, arc=2mm,
+  left=3.5mm, right=3.5mm, top=2.2mm, bottom=2.2mm,
+  fontupper=\small,
+  #1
+}
+
+% =====================================================================
+\begin{document}
+
+% ---------- PORTADA -------------------------------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  % Fondo
+  \fill[navy] (current page.south west) rectangle (current page.north east);
+
+  % Halos decorativos
+  \fill[cyanlab,opacity=0.12] ($(current page.north east)+(-3.2cm,-4.4cm)$) circle (6.5cm);
+  \fill[indigo,opacity=0.20] ($(current page.north west)+(2.0cm,-2.0cm)$) circle (4.2cm);
+  \fill[fuchsia,opacity=0.08] ($(current page.south east)+(-2.5cm,2.0cm)$) circle (4.0cm);
+
+  % Órbita decorativa
+  \begin{scope}[shift={($(current page.north east)+(-3.6cm,-4.8cm)$)},rotate=-25]
+    \draw[cyanlab!55,line width=0.8pt] (0,0) ellipse (3.4cm and 1.2cm);
+    \draw[indigo!55,line width=0.6pt] (0,0) ellipse (2.4cm and 2.4cm);
+    \draw[white!25,line width=0.6pt,dashed] (0,0) ellipse (4.2cm and 1.55cm);
+    \fill[cyanlab!80] (-3.3,0) circle (2.2pt);
+    \fill[fuchsia!80] (2.1,1.4) circle (1.8pt);
+    \fill[white!80] (0,0) circle (3.2pt);
+  \end{scope}
+\end{tikzpicture}
+
+\vspace*{1.6cm}
+
+{\color{cyanlab!85}\sffamily\bfseries\small
+FÍSICAlab \;·\; MATERIAL DE REFERENCIA\par}
+
+\vspace{12mm}
+
+{\color{white}\sffamily\bfseries
+\fontsize{46}{50}\selectfont
+Fórmulas\\[1mm]
+de Mecánica\par}
+
+\vspace{9mm}
+
+{\color{white!78}\sffamily\Large
+Cinemática \;·\; Dinámica \;·\; Energía\par}
+
+\vspace{5mm}
+
+{\color{white!58}\sffamily\large
+Fórmulas, definiciones y unidades para resolver problemas.\par}
+
+\vfill
+
+\begin{minipage}{0.78\linewidth}
+  {\color{white!45}\sffamily\small
+  Documento editable en \LaTeX. Compílalo con
+  \texttt{pdflatex} o \texttt{latexmk -pdf}.\par}
+\end{minipage}
+
+\vspace{8mm}
+
+{\color{white!35}\sffamily\small
+Edición 2026 \quad·\quad Sistema Internacional (SI)\par}
+
+\end{titlepage}
+
+% ---------- CONTENIDO ----------------------------------------------
+\tableofcontents
+
+\vspace{5mm}
+
+\begin{ideabox}
+  \textbf{\sffamily\color{navy}Cómo usar esta guía.}
+  Cada fila presenta una fórmula, su significado y las variables que intervienen.
+  Antes de sustituir valores, comprueba que todas las magnitudes estén en unidades
+  del SI. Salvo que se indique lo contrario, el movimiento es rectilíneo o en una
+  sola dimensión. El eje vertical positivo apunta hacia arriba.
+\end{ideabox}
+
+\vspace{3mm}
+
+\begin{ideabox}[colback=white,colframe=line]
+  \textbf{\sffamily\color{navy}Herramientas vectoriales.}
+  \[
+  A_x=A\cos\theta,\quad A_y=A\sin\theta,\quad A=\sqrt{A_x^2+A_y^2},
+  \qquad \theta=\arctan\frac{A_y}{A_x}
+  \]
+  \[
+  \vec A\cdot\vec B=AB\cos\theta=A_xB_x+A_yB_y,
+  \qquad |\vec A\times\vec B|=AB\sin\theta
+  \]
+  \[
+  \hat A=\frac{\vec A}{A},
+  \qquad \vec R=\vec A+\vec B=(A_x+B_x)\hat\imath+(A_y+B_y)\hat\jmath
+  \]
+\end{ideabox}
+
+\newpage
+
+% =====================================================================
+\section{Cinemática}
+\noindent\textcolor{muted}{\small Describe el movimiento sin ocuparse de sus causas.
+Se usan magnitudes como posición, velocidad y aceleración.}
+
+\subsection{Conceptos básicos}
+\formulastable
+  \f{\Delta x=x_f-x_i}{Desplazamiento. \(x_i\): posición inicial; \(x_f\): posición final. Es un vector.}
+  \f{d=\sum_i|\Delta x_i|}{Distancia recorrida. Suma de las longitudes de cada tramo. Es un escalar.}
+  \f{s_m=\frac{d}{\Delta t}}{Rapidez media. \(d\): distancia recorrida; \(\Delta t\): tiempo total.}
+  \f{v_m=\frac{\Delta x}{\Delta t}=\frac{x_f-x_i}{t_f-t_i}}{Velocidad media. Puede ser positiva o negativa según el sentido.}
+  \f{v=\frac{dx}{dt}}{Velocidad instantánea. Pendiente de la gráfica posición--tiempo.}
+  \f{a_m=\frac{\Delta v}{\Delta t}}{Aceleración media. \(\Delta v=v_f-v_i\).}
+  \f{a=\frac{dv}{dt}=\frac{d^2x}{dt^2}}{Aceleración instantánea. Pendiente de la gráfica velocidad--tiempo.}
+  \f{\vec v_{AB}=\vec v_A-\vec v_B}{Velocidad relativa de \(A\) respecto de \(B\).}
+\end{xltabular}\par\vspace{1.5mm}
+
+\subsection{Movimiento rectilíneo uniforme (MRU)}
+\noindent\textcolor{muted}{\small La velocidad es constante y la aceleración es nula.}
+
+\formulastable
+  \f{v=\text{constante},\qquad a=0}{Condición del MRU. El cuerpo recorre distancias iguales en tiempos iguales.}
+  \f{x=x_0+vt}{Ecuación de posición. \(x_0\): posición inicial; \(v\): velocidad constante; \(t\): tiempo.}
+  \f{v=\frac{x-x_0}{t}}{Velocidad a partir de dos posiciones y el tiempo empleado.}
+  \f{\Delta x=v\,\Delta t}{Desplazamiento. También es el área bajo la gráfica \(v\)--\(t\).}
+\end{xltabular}\par\vspace{1.5mm}
+
+\subsection{Movimiento rectilíneo uniformemente acelerado (MRUA)}
+\noindent\textcolor{muted}{\small La aceleración es constante; la velocidad cambia de forma lineal.}
+
+\formulastable
+  \f{v=v_0+at}{Velocidad en función del tiempo. \(v_0\): velocidad inicial; \(a\): aceleración.}
+  \f{x=x_0+v_0t+\frac12at^2}{Posición en función del tiempo.}
+  \f{v^2=v_0^2+2a(x-x_0)}{Ecuación útil cuando no se conoce el tiempo.}
+  \f{\Delta x=\frac{v_0+v}{2}\,t}{Desplazamiento usando la velocidad media.}
+  \f{\Delta x_n=v_0+\frac{a}{2}(2n-1)}{Distancia recorrida durante el \(n\)-ésimo segundo, si el cronómetro empieza en \(t=0\).}
+  \f{a=\frac{v-v_0}{t}}{Aceleración a partir del cambio de velocidad.}
+\end{xltabular}\par\vspace{1.5mm}
+
+\subsection{Caída libre y tiro vertical}
+\noindent\textcolor{muted}{\small Movimiento vertical con aceleración \(a=-g\), despreciando el aire.
+Se toma \(g\approx9.81\ \mathrm{m/s^2}\).}
+
+\formulastable
+  \f{a=-g}{Aceleración de caída libre con el eje vertical positivo hacia arriba.}
+  \f{v=v_0-gt}{Velocidad en función del tiempo.}
+  \f{y=y_0+v_0t-\frac12gt^2}{Posición vertical en función del tiempo.}
+  \f{v^2=v_0^2-2g(y-y_0)}{Velocidad en función de la altura, sin usar el tiempo.}
+  \f{t_s=\frac{v_0}{g}}{Tiempo para alcanzar la altura máxima. En ese punto \(v=0\).}
+  \f{h_{\max}=y_0+\frac{v_0^2}{2g}}{Altura máxima alcanzada.}
+  \f{t_{\text{vuelo}}=\frac{2v_0}{g}}{Tiempo total de vuelo para un lanzamiento y caída al mismo nivel.}
+  \f{v=\sqrt{2gh}}{Rapidez al caer desde el reposo una altura \(h\).}
+\end{xltabular}\par\vspace{1.5mm}
+
+\subsection{Tiro parabólico}
+\noindent\textcolor{muted}{\small Composición de un MRU horizontal y un MRUA vertical.
+Se desprecia la resistencia del aire.}
+
+\formulastable
+  \f{v_{0x}=v_0\cos\theta,\qquad v_{0y}=v_0\sin\theta}{Componentes de la velocidad inicial. \(\theta\): ángulo de lanzamiento.}
+  \f{x=x_0+(v_0\cos\theta)t}{Movimiento horizontal uniforme.}
+  \f{y=y_0+(v_0\sin\theta)t-\frac12gt^2}{Movimiento vertical uniformemente acelerado.}
+  \f{v_x=v_0\cos\theta=\text{constante}}{Componente horizontal de la velocidad.}
+  \f{v_y=v_0\sin\theta-gt}{Componente vertical de la velocidad.}
+  \f{v=\sqrt{v_x^2+v_y^2},\qquad \tan\phi=\frac{v_y}{v_x}}{Rapidez y dirección de la velocidad en cualquier instante.}
+  \f{t_s=\frac{v_0\sin\theta}{g}}{Tiempo hasta la altura máxima.}
+  \f{h_{\max}=y_0+\frac{v_0^2\sin^2\theta}{2g}}{Altura máxima del proyectil.}
+  \f{R=\frac{v_0^2\sin(2\theta)}{g}}{Alcance horizontal para lanzamiento y caída al mismo nivel.}
+  \f{y=y_0+x\tan\theta-\frac{gx^2}{2v_0^2\cos^2\theta}}{Ecuación de la trayectoria (con \(x_0=0\)).}
+\end{xltabular}\par\vspace{1.5mm}
+
+\subsection{Movimiento circular}
+\noindent\textcolor{muted}{\small El ángulo se mide en radianes. \(T\) es el período y \(f\) la frecuencia.}
+
+\formulastable
+  \f{\theta=\frac{s}{r}}{Ángulo en radianes. \(s\): arco recorrido; \(r\): radio.}
+  \f{\omega=\frac{\Delta\theta}{\Delta t}=\frac{2\pi}{T}=2\pi f}{Velocidad angular. Unidad: rad/s.}
+  \f{v=\omega r=\frac{2\pi r}{T}}{Rapidez tangencial en el movimiento circular.}
+  \f{T=\frac1f}{Relación entre período y frecuencia.}
+  \f{a_c=\frac{v^2}{r}=\omega^2r}{Aceleración centrípeta, dirigida hacia el centro.}
+  \f{\theta=\theta_0+\omega t}{Posición angular en el movimiento circular uniforme (MCU).}
+  \f{\alpha=\frac{\Delta\omega}{\Delta t}}{Aceleración angular. Unidad: rad/s\(^2\).}
+  \f{\omega=\omega_0+\alpha t}{Velocidad angular en el MCUA.}
+  \f{\theta=\theta_0+\omega_0t+\frac12\alpha t^2}{Posición angular en el MCUA.}
+  \f{\omega^2=\omega_0^2+2\alpha(\theta-\theta_0)}{Ecuación angular sin tiempo.}
+  \f{a_t=\alpha r,\qquad a_n=\omega^2r}{Aceleración tangencial y normal (centrípeta).}
+  \f{a=\sqrt{a_t^2+a_n^2}}{Módulo de la aceleración total en el MCUA.}
+\end{xltabular}\par\vspace{1.5mm}
+
+\newpage
+
+% =====================================================================
+\section{Dinámica}
+\noindent\textcolor{muted}{\small Estudia las causas del movimiento. Los cuerpos se modelan
+como partículas salvo en los apartados de rotación.}
+
+\subsection{Leyes de Newton y fuerzas comunes}
+\formulastable
+  \f{\sum\vec F=0\ \Longleftrightarrow\ \vec v=\text{constante}}{Primera ley de Newton: equilibrio o MRU.}
+  \f{\sum\vec F=m\vec a}{Segunda ley de Newton. \(m\): masa; \(\vec a\): aceleración.}
+  \f{\sum F_x=ma_x,\qquad \sum F_y=ma_y}{Forma de componentes de la segunda ley.}
+  \f{\vec F_{AB}=-\vec F_{BA}}{Tercera ley de Newton: acción y reacción.}
+  \f{P=mg}{Peso. \(P\): fuerza gravitatoria; \(g\): aceleración de la gravedad.}
+  \f{N=mg\cos\theta\ \text{(superficie inclinada)}}{Fuerza normal en un plano inclinado sin otras fuerzas verticales.}
+  \f{F=-kx}{Ley de Hooke. \(k\): constante elástica; \(x\): deformación. El signo indica restitución.}
+  \f{\vec F=\frac{d\vec p}{dt}}{Segunda ley en forma general, con \(\vec p=m\vec v\).}
+\end{xltabular}\par\vspace{1.5mm}
+
+\subsection{Fuerza de rozamiento}
+\formulastable
+  \f{f_s\le\mu_sN}{Fuerza de rozamiento estático. \(f_s\): fuerza aplicada; \(\mu_s\): coeficiente estático.}
+  \f{f_{s,\max}=\mu_sN}{Rozamiento estático máximo antes de iniciar el movimiento.}
+  \f{f_k=\mu_kN}{Rozamiento cinético. \(\mu_k\): coeficiente cinético.}
+  \f{\vec f_k=-\mu_kN\,\hat v}{Dirección del rozamiento cinético: opuesta a la velocidad relativa.}
+  \f{\mu_k<\mu_s}{En general, cuesta menos mantener el movimiento que iniciarlo.}
+\end{xltabular}\par\vspace{1.5mm}
+
+\subsection{Plano inclinado}
+\formulastable
+  \f{P_x=mg\sin\theta,\qquad P_y=mg\cos\theta}{Componentes del peso paralela y perpendicular al plano.}
+  \f{N=mg\cos\theta}{Normal si no hay otras fuerzas perpendiculares al plano.}
+  \f{a=g\sin\theta}{Aceleración sin rozamiento.}
+  \f{a=g(\sin\theta-\mu_k\cos\theta)}{Aceleración bajando, con rozamiento cinético.}
+  \f{a=-g(\sin\theta+\mu_k\cos\theta)}{Aceleración subiendo: el rozamiento y la componente del peso frenan.}
+  \f{\theta_c=\arctan\mu_s}{Ángulo crítico o de reposo: a partir de él comienza el deslizamiento.}
+\end{xltabular}\par\vspace{1.5mm}
+
+\subsection{Máquina de Atwood}
+\formulastable
+  \f{a=\frac{(m_2-m_1)g}{m_1+m_2}}{Aceleración de las masas si \(m_2>m_1\), con polea ideal.}
+  \f{T=\frac{2m_1m_2g}{m_1+m_2}}{Tensión en la cuerda para una polea ideal sin masa.}
+  \f{a=\frac{(m_2-m_1)g}{m_1+m_2+I/R^2}}{Aceleración si la polea tiene momento de inercia \(I\) y radio \(R\).}
+  \f{a=\frac{m_2g-\mu_km_1g}{m_1+m_2}}{Variante con \(m_1\) sobre una mesa horizontal con rozamiento.}
+  \f{T=m_1(a+\mu_kg)}{Tensión en la variante anterior, para la masa que desliza.}
+\end{xltabular}\par\vspace{1.5mm}
+
+\subsection{Fuerza centrípeta y curvas}
+\formulastable
+  \f{F_c=\frac{mv^2}{r}=m\omega^2r}{Fuerza centrípeta necesaria para mantener el movimiento circular.}
+  \f{v_{\max}=\sqrt{\mu_sgr}}{Velocidad máxima en una curva plana sin peralte.}
+  \f{\tan\theta=\frac{v^2}{rg}\ \Longrightarrow\ v=\sqrt{rg\tan\theta}}{Curva peraltada sin rozamiento.}
+  \f{v_{\max}=\sqrt{rg\,\frac{\tan\theta+\mu_s}{1-\mu_s\tan\theta}}}{Curva peraltada con rozamiento estático máximo.}
+  \f{v_{\min}=\sqrt{rg\,\frac{\tan\theta-\mu_s}{1+\mu_s\tan\theta}}}{Velocidad mínima para no deslizar hacia abajo en la curva peraltada.}
+  \f{v=\sqrt{rg\tan\theta}}{Péndulo cónico: rapidez de la masa en órbita circular.}
+\end{xltabular}\par\vspace{1.5mm}
+
+\subsection{Impulso, cantidad de movimiento y colisiones}
+\formulastable
+  \f{\vec p=m\vec v}{Cantidad de movimiento o momento lineal.}
+  \f{\vec J=\vec F\Delta t=\Delta\vec p}{Impulso. Es el área bajo la gráfica fuerza--tiempo.}
+  \f{\vec p_i=\vec p_f\quad\text{si}\quad\sum\vec F_{\text{ext}}=0}{Conservación de la cantidad de movimiento.}
+  \f{v_1'=\frac{m_1-m_2}{m_1+m_2}v_1+\frac{2m_2}{m_1+m_2}v_2}{Colisión elástica unidimensional: velocidad final de \(m_1\).}
+  \f{v_2'=\frac{2m_1}{m_1+m_2}v_1+\frac{m_2-m_1}{m_1+m_2}v_2}{Colisión elástica unidimensional: velocidad final de \(m_2\).}
+  \f{v'=\frac{m_1v_1+m_2v_2}{m_1+m_2}}{Colisión perfectamente inelástica: ambas masas quedan unidas.}
+  \f{e=\frac{v_2'-v_1'}{v_1-v_2}}{Coeficiente de restitución. \(e=1\) elástica; \(e=0\) inelástica.}
+\end{xltabular}\par\vspace{1.5mm}
+
+\subsection{Dinámica rotacional}
+\formulastable
+  \f{\tau=rF\sin\theta=r_\perp F}{Torque o momento de una fuerza. \(r_\perp\): brazo de palanca.}
+  \f{\sum\tau=I\alpha}{Segunda ley de Newton para la rotación. \(I\): momento de inercia.}
+  \f{I=\sum_i m_ir_i^2=\int r^2\,dm}{Momento de inercia de un sistema o cuerpo continuo.}
+  \f{I=I_{cm}+md^2}{Teorema de los ejes paralelos. \(d\): distancia entre ejes.}
+  \f{I=mR^2\quad\text{(aro)}}{Aro delgado de radio \(R\).}
+  \f{I=\frac12mR^2\quad\text{(disco o cilindro)}}{Disco o cilindro macizo.}
+  \f{I=\frac25mR^2\quad\text{(esfera maciza)}}{Esfera maciza.}
+  \f{I=\frac1{12}mL^2\quad\text{(varilla centrada)}}{Varilla delgada respecto a su centro.}
+  \f{I=\frac13mL^2\quad\text{(varilla en un extremo)}}{Varilla delgada respecto a un extremo.}
+  \f{L=I\omega}{Momento angular de un cuerpo rígido.}
+  \f{\tau=\frac{dL}{dt}}{Torque como variación del momento angular.}
+  \f{L_i=L_f\quad\text{si}\quad\sum\tau_{\text{ext}}=0}{Conservación del momento angular.}
+\end{xltabular}\par\vspace{1.5mm}
+
+\newpage
+
+% =====================================================================
+\section{Energía}
+\noindent\textcolor{muted}{\small La energía se conserva, se transforma y se transfiere.
+El trabajo es el mecanismo de transferencia de energía mediante fuerzas.}
+
+\subsection{Trabajo y potencia}
+\formulastable
+  \f{W=Fd\cos\theta}{Trabajo de una fuerza constante. \(\theta\): ángulo entre fuerza y desplazamiento.}
+  \f{W=\int_{x_i}^{x_f}F_x\,dx}{Trabajo de una fuerza variable a lo largo del eje \(x\).}
+  \f{P_m=\frac{W}{\Delta t}}{Potencia media. Unidad: watt (W) = J/s.}
+  \f{P=\vec F\cdot\vec v=Fv\cos\theta}{Potencia instantánea.}
+  \f{\eta=\frac{E_{\text{útil}}}{E_{\text{entrada}}}\times100\%}{Rendimiento o eficiencia de una máquina.}
+\end{xltabular}\par\vspace{1.5mm}
+
+\subsection{Energía cinética y teorema trabajo--energía}
+\formulastable
+  \f{K=\frac12mv^2}{Energía cinética de traslación.}
+  \f{W_{\text{neto}}=\Delta K=K_f-K_i}{Teorema trabajo--energía: el trabajo neto cambia la energía cinética.}
+  \f{W_{\text{neto}}=\frac12mv_f^2-\frac12mv_i^2}{Forma explícita del teorema trabajo--energía.}
+  \f{K_{\text{total}}=K_{\text{traslación}}+K_{\text{rotación}}}{Energía cinética total de un cuerpo rígido.}
+\end{xltabular}\par\vspace{1.5mm}
+
+\subsection{Energía potencial y conservación}
+\formulastable
+  \f{U_g=mgh}{Energía potencial gravitatoria cerca de la superficie terrestre.}
+  \f{U_e=\frac12kx^2}{Energía potencial elástica de un resorte.}
+  \f{E_m=K+U}{Energía mecánica total.}
+  \f{E_{m,i}=E_{m,f}\quad\text{(conservativa)}}{Conservación de la energía mecánica si solo actúan fuerzas conservativas.}
+  \f{W_c=-\Delta U}{Trabajo de una fuerza conservativa.}
+  \f{E_{m,f}-E_{m,i}=W_{nc}}{Balance con fuerzas no conservativas, como el rozamiento.}
+  \f{W_f=-f_kd}{Trabajo del rozamiento cinético. Siempre es negativo.}
+  \f{\frac12mv_i^2+mgh_i=\frac12mv_f^2+mgh_f}{Conservación de la energía sin rozamiento.}
+  \f{v_f=\sqrt{v_i^2+2g(h_i-h_f)}}{Rapidez final en caída o ascenso sin rozamiento.}
+\end{xltabular}\par\vspace{1.5mm}
+
+\subsection{Resortes y movimiento armónico simple}
+\formulastable
+  \f{F=-kx}{Ley de Hooke en forma vectorial.}
+  \f{U=\frac12kx^2}{Energía potencial elástica.}
+  \f{W_{\text{resorte}}=\frac12kx_i^2-\frac12kx_f^2}{Trabajo realizado por un resorte.}
+  \f{F=-\frac{dU}{dx}}{Relación entre fuerza conservativa y energía potencial.}
+  \f{E=\frac12mv^2+\frac12kx^2}{Energía mecánica de un sistema masa--resorte.}
+  \f{\omega=\sqrt{\frac{k}{m}},\qquad T=2\pi\sqrt{\frac{m}{k}}}{Frecuencia angular y período del MAS.}
+  \f{v=\omega\sqrt{A^2-x^2}}{Rapidez en función de la posición en el MAS. \(A\): amplitud.}
+\end{xltabular}\par\vspace{1.5mm}
+
+\subsection{Energía en rotación}
+\formulastable
+  \f{K_{\text{rot}}=\frac12I\omega^2}{Energía cinética de rotación.}
+  \f{K_{\text{total}}=\frac12mv^2+\frac12I\omega^2}{Cuerpo que traslada y rota a la vez.}
+  \f{W=\tau\Delta\theta}{Trabajo de un torque constante.}
+  \f{P=\tau\omega}{Potencia de rotación.}
+  \f{K_{\text{rot}}=\frac{L^2}{2I}}{Energía cinética de rotación en función del momento angular.}
+  \f{v=\omega R,\qquad a=\alpha R}{Condición de rodadura sin deslizamiento.}
+\end{xltabular}\par\vspace{1.5mm}
+
+\subsection{Gravitación}
+\formulastable
+  \f{F=G\frac{m_1m_2}{r^2}}{Ley de gravitación universal. \(G=6.674\times10^{-11}\ \mathrm{N\,m^2/kg^2}\).}
+  \f{g=\frac{GM}{r^2}}{Campo gravitatorio o aceleración de la gravedad a distancia \(r\).}
+  \f{U=-G\frac{Mm}{r}}{Energía potencial gravitatoria general. Se toma \(U=0\) en el infinito.}
+  \f{v_{\text{orb}}=\sqrt{\frac{GM}{r}}}{Rapidez de una órbita circular de radio \(r\).}
+  \f{v_{\text{escape}}=\sqrt{\frac{2GM}{r}}}{Velocidad de escape desde la superficie o desde una órbita.}
+  \f{T^2=\frac{4\pi^2}{GM}r^3}{Tercera ley de Kepler para órbitas circulares.}
+  \f{E_{\text{orb}}=-\frac{GMm}{2r}}{Energía mecánica de una órbita circular.}
+\end{xltabular}\par\vspace{1.5mm}
+
+\subsection{Unidades y constantes de apoyo}
+\begin{multicols}{2}
+\begin{ideabox}[colback=soft,colframe=line]
+  \textbf{\sffamily\color{navy}Unidades frecuentes}\\[1.5mm]
+  \small
+  Fuerza: N = kg\,m/s\(^2\)\\
+  Trabajo y energía: J = N\,m\\
+  Potencia: W = J/s\\
+  Presión: Pa = N/m\(^2\)\\
+  Frecuencia: Hz = s\(^{-1}\)\\
+  Ángulo: rad\\
+  Velocidad angular: rad/s\\
+  Aceleración angular: rad/s\(^2\)
+\end{ideabox}
+\vfill\columnbreak
+\begin{ideabox}[colback=soft,colframe=line]
+  \textbf{\sffamily\color{navy}Constantes útiles}\\[1.5mm]
+  \small
+  \(g=9.81\ \mathrm{m/s^2}\)\\
+  \(G=6.674\times10^{-11}\ \mathrm{N\,m^2/kg^2}\)\\
+  \(c=3.00\times10^8\ \mathrm{m/s}\)\\
+  \(k_e=8.99\times10^9\ \mathrm{N\,m^2/C^2}\)\\
+  \(1\ \mathrm{cal}=4.184\ \mathrm{J}\)\\
+  \(1\ \mathrm{eV}=1.602\times10^{-19}\ \mathrm{J}\)
+\end{ideabox}
+\end{multicols}
+
+\vspace{2mm}
+
+\begin{ideabox}[colback=white,colframe=line]
+  \textbf{\sffamily\color{navy}Consejo final.}
+  No memorices las fórmulas de forma aislada: identifica primero qué magnitudes
+  permanecen constantes y qué tipo de movimiento o interacción tienes delante.
+  Dibuja el sistema, elige un sistema de referencia y escribe las ecuaciones de
+  componentes antes de sustituir valores.
+\end{ideabox}
+
+\end{document}
