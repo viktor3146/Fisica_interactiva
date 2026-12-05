@@ -1,0 +1,24 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{Cinemática}{2}{section*.1}%
+\contentsline {subsection}{Conceptos básicos}{2}{subsection*.2}%
+\contentsline {subsection}{Movimiento rectilíneo uniforme (MRU)}{2}{subsection*.3}%
+\contentsline {subsection}{Movimiento rectilíneo uniformemente acelerado (MRUA)}{2}{subsection*.4}%
+\contentsline {subsection}{Caída libre y tiro vertical}{3}{subsection*.5}%
+\contentsline {subsection}{Tiro parabólico}{3}{subsection*.6}%
+\contentsline {subsection}{Movimiento circular}{4}{subsection*.7}%
+\contentsline {section}{Dinámica}{5}{section*.8}%
+\contentsline {subsection}{Leyes de Newton y fuerzas comunes}{5}{subsection*.9}%
+\contentsline {subsection}{Fuerza de rozamiento}{5}{subsection*.10}%
+\contentsline {subsection}{Plano inclinado}{5}{subsection*.11}%
+\contentsline {subsection}{Máquina de Atwood}{6}{subsection*.12}%
+\contentsline {subsection}{Fuerza centrípeta y curvas}{6}{subsection*.13}%
+\contentsline {subsection}{Impulso, cantidad de movimiento y colisiones}{6}{subsection*.14}%
+\contentsline {subsection}{Dinámica rotacional}{7}{subsection*.15}%
+\contentsline {section}{Energía}{8}{section*.16}%
+\contentsline {subsection}{Trabajo y potencia}{8}{subsection*.17}%
+\contentsline {subsection}{Energía cinética y teorema trabajo--energía}{8}{subsection*.18}%
+\contentsline {subsection}{Energía potencial y conservación}{8}{subsection*.19}%
+\contentsline {subsection}{Resortes y movimiento armónico simple}{9}{subsection*.20}%
+\contentsline {subsection}{Energía en rotación}{9}{subsection*.21}%
+\contentsline {subsection}{Gravitación}{9}{subsection*.22}%
+\contentsline {subsection}{Unidades y constantes de apoyo}{10}{subsection*.23}%
