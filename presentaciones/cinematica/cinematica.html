@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1024" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Cinemática — El arte del movimiento | FísicaLab</title>
+    <meta name="description" content="Presentación inmersiva de cinemática: posición, velocidad, aceleración, MRU, MRUA, caída libre, tiro parabólico y movimiento circular." />
+    <meta name="author" content="FísicaLab" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Configuración de MathJax -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [["$", "$"], ["\\(", "\\)"]],
+                displayMath: [["$$", "$$"], ["\\[", "\\]"]]
+            },
+            svg: { fontCache: "global" }
+        };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+    <style>
+        :root {
+            --bg: #05060f;
+            --ink: #eef1ff;
+            --muted: #9aa4c7;
+            --indigo: #818cf8;
+            --cyan: #22d3ee;
+            --fuchsia: #e879f9;
+            --card: rgba(14, 18, 42, 0.94);
+            --line: rgba(129, 140, 248, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: "Inter", system-ui, sans-serif;
+            color: var(--ink);
+            background-color: var(--bg);
+            background-image:
+                linear-gradient(rgba(129, 140, 248, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(129, 140, 248, 0.045) 1px, transparent 1px),
+                radial-gradient(circle at 18% 15%, rgba(79, 70, 229, 0.22), transparent 42%),
+                radial-gradient(circle at 84% 80%, rgba(34, 211, 238, 0.14), transparent 45%),
+                radial-gradient(circle at 55% 45%, rgba(232, 121, 249, 0.06), transparent 55%);
+            background-size: 64px 64px, 64px 64px, 100% 100%, 100% 100%, 100% 100%;
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(1.5px 1.5px at 12% 24%, rgba(255, 255, 255, 0.55), transparent),
+                radial-gradient(1px 1px at 32% 68%, rgba(255, 255, 255, 0.4), transparent),
+                radial-gradient(1.5px 1.5px at 68% 18%, rgba(255, 255, 255, 0.5), transparent),
+                radial-gradient(1px 1px at 82% 58%, rgba(255, 255, 255, 0.35), transparent),
+                radial-gradient(1px 1px at 48% 88%, rgba(255, 255, 255, 0.4), transparent),
+                radial-gradient(1.5px 1.5px at 92% 32%, rgba(255, 255, 255, 0.35), transparent),
+                radial-gradient(1px 1px at 6% 82%, rgba(255, 255, 255, 0.3), transparent);
+            background-repeat: no-repeat;
+        }
+
+        ::selection {
+            background: rgba(129, 140, 248, 0.35);
+            color: #fff;
+        }
+
+        #impress {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ------------------------------------------------------------------
+           Cada diapositiva es una tarjeta de cristal sobre el lienzo 3D.
+        ------------------------------------------------------------------ */
+        .step {
+            position: relative;
+            width: 940px;
+            height: 580px;
+            margin: 20px auto;
+            padding: 48px 58px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 32px;
+            background:
+                radial-gradient(circle at 100% 0%, rgba(129, 140, 248, 0.16), transparent 38%),
+                radial-gradient(circle at 0% 100%, rgba(34, 211, 238, 0.10), transparent 40%),
+                linear-gradient(145deg, rgba(19, 24, 54, 0.96), rgba(6, 8, 20, 0.94));
+            box-shadow:
+                0 50px 130px -35px rgba(0, 0, 0, 0.9),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            opacity: 0.12;
+            transition: opacity 0.9s ease, border-color 0.9s ease, box-shadow 0.9s ease;
+        }
+
+        .impress-enabled .step {
+            margin: 0;
+        }
+
+        .step::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            border-radius: inherit;
+            background:
+                linear-gradient(120deg, rgba(255, 255, 255, 0.045), transparent 35%),
+                radial-gradient(circle at 80% 20%, rgba(34, 211, 238, 0.07), transparent 35%);
+        }
+
+        .step.present {
+            opacity: 1;
+            border-color: rgba(34, 211, 238, 0.32);
+            box-shadow:
+                0 50px 130px -35px rgba(0, 0, 0, 0.95),
+                0 0 80px -20px rgba(79, 70, 229, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        body.impress-on-overview .step {
+            opacity: 0.55;
+        }
+
+        body.impress-on-overview .step.present {
+            opacity: 1;
+        }
+
+        /* Tipografía ------------------------------------------------------ */
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: fit-content;
+            margin-bottom: 14px;
+            padding: 7px 14px;
+            border: 1px solid rgba(129, 140, 248, 0.3);
+            border-radius: 999px;
+            background: rgba(129, 140, 248, 0.10);
+            color: #c7d2fe;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .tag::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 12px var(--cyan);
+        }
+
+        h1,
+        h2,
+        h3 {
+            margin: 0;
+            font-family: "Space Grotesk", "Inter", sans-serif;
+            line-height: 1.05;
+        }
+
+        h1 {
+            font-size: 104px;
+            font-weight: 700;
+            letter-spacing: -0.065em;
+            background: linear-gradient(100deg, #ffffff 10%, #c7d2fe 48%, #67e8f9 95%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        h2 {
+            margin: 4px 0 18px;
+            font-size: 46px;
+            font-weight: 600;
+            letter-spacing: -0.035em;
+            color: #f6f7ff;
+        }
+
+        h2 em {
+            font-style: normal;
+            color: var(--cyan);
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 1.62;
+        }
+
+        strong {
+            color: #e8ecff;
+            font-weight: 600;
+        }
+
+        .lead {
+            max-width: 720px;
+            color: #c3cae6;
+            font-size: 20px;
+            line-height: 1.55;
+        }
+
+        .note {
+            margin-top: 20px;
+            padding: 13px 18px;
+            border-left: 2px solid var(--cyan);
+            border-radius: 0 12px 12px 0;
+            background: rgba(34, 211, 238, 0.07);
+            color: #aeb8da;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .note b {
+            color: #e6faff;
+        }
+
+        /* Animación de entrada por capas -------------------------------- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transition-delay: var(--d, 0s);
+        }
+
+        .step.present .reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Layouts --------------------------------------------------------- */
+        .title-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .title-sub {
+            margin-top: 14px;
+            color: #c7d2fe;
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: -0.01em;
+        }
+
+        .title-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 26px;
+            color: var(--muted);
+            font-size: 13px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .title-meta span {
+            padding: 7px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.035);
+        }
+
+        .title-foot {
+            position: absolute;
+            left: 58px;
+            bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #7f8ab0;
+            font-size: 13px;
+        }
+
+        .kbd {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 28px;
+            height: 28px;
+            padding: 0 8px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 7px;
+            background: rgba(255, 255, 255, 0.06);
+            color: #dbe2ff;
+            font-size: 15px;
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-visual svg {
+            width: 300px;
+            height: 300px;
+            overflow: visible;
+            filter: drop-shadow(0 0 26px rgba(34, 211, 238, 0.18));
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 36px;
+            align-items: center;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        .mini-card {
+            position: relative;
+            padding: 19px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 17px;
+            background: rgba(255, 255, 255, 0.035);
+        }
+
+        .mini-card .num {
+            display: inline-block;
+            margin-bottom: 12px;
+            color: var(--cyan);
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+        }
+
+        .mini-card h3 {
+            margin-bottom: 7px;
+            color: #eef1ff;
+        }
+
+        .mini-card p {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .bullets {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .bullets li {
+            position: relative;
+            margin: 0 0 14px;
+            padding-left: 22px;
+            color: #b7c0dd;
+            font-size: 17px;
+            line-height: 1.5;
+        }
+
+        .bullets li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.55em;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.6);
+        }
+
+        .formula {
+            margin: 14px 0;
+            padding: 16px 20px;
+            border: 1px solid rgba(129, 140, 248, 0.20);
+            border-radius: 14px;
+            background: rgba(129, 140, 248, 0.075);
+            color: #eef1ff;
+            font-size: 23px;
+            text-align: center;
+        }
+
+        .formula strong {
+            color: var(--cyan);
+        }
+
+        .formula-stack .formula {
+            margin: 10px 0;
+            padding: 12px 18px;
+            font-size: 20px;
+        }
+
+        .stat-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .stat {
+            padding: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .stat b {
+            display: block;
+            margin-bottom: 4px;
+            color: #eef1ff;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 20px;
+        }
+
+        .stat span {
+            color: #8d98bd;
+            font-size: 12px;
+            line-height: 1.35;
+        }
+
+        .diagram {
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        .diagram .axis {
+            stroke: rgba(255, 255, 255, 0.24);
+            stroke-width: 1.5;
+        }
+
+        .diagram .grid-line {
+            stroke: rgba(255, 255, 255, 0.07);
+            stroke-width: 1;
+        }
+
+        .diagram .curve {
+            fill: none;
+            stroke: var(--cyan);
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .diagram .curve-2 {
+            fill: none;
+            stroke: var(--indigo);
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 7 8;
+        }
+
+        .diagram .area {
+            fill: rgba(34, 211, 238, 0.10);
+        }
+
+        .diagram text {
+            fill: #aeb8da;
+            font-family: "Inter", sans-serif;
+            font-size: 13px;
+        }
+
+        .diagram .label {
+            fill: #e8ecff;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .diagram .dot {
+            fill: var(--cyan);
+            filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.9));
+        }
+
+        .diagram .dot-2 {
+            fill: var(--fuchsia);
+            filter: drop-shadow(0 0 8px rgba(232, 121, 249, 0.8));
+        }
+
+        .summary-table {
+            width: 100%;
+            margin-top: 10px;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        .summary-table th {
+            padding: 10px 14px;
+            border-bottom: 1px solid rgba(129, 140, 248, 0.25);
+            color: #9aa4c7;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-align: left;
+            text-transform: uppercase;
+        }
+
+        .summary-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            color: #c3cae6;
+        }
+
+        .summary-table td:first-child {
+            color: #eef1ff;
+            font-weight: 600;
+        }
+
+        .summary-table td:last-child {
+            color: var(--cyan);
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 16px;
+        }
+
+        .quote {
+            max-width: 760px;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 42px;
+            font-weight: 500;
+            line-height: 1.22;
+            letter-spacing: -0.035em;
+            color: #f4f6ff;
+        }
+
+        .quote em {
+            font-style: normal;
+            color: var(--cyan);
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border: 1px solid rgba(129, 140, 248, 0.35);
+            border-radius: 999px;
+            background: rgba(129, 140, 248, 0.12);
+            color: #e8ecff;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            border-color: rgba(34, 211, 238, 0.55);
+            background: rgba(34, 211, 238, 0.12);
+        }
+
+        .btn.primary {
+            border-color: transparent;
+            background: linear-gradient(100deg, #4f46e5, #0891b2);
+            box-shadow: 0 12px 30px -10px rgba(79, 70, 229, 0.7);
+        }
+
+        .step-note {
+            margin-top: 16px;
+            color: #7984aa;
+            font-size: 13px;
+        }
+
+        /* Interfaz fija --------------------------------------------------- */
+        .deck-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 200;
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .deck-progress span {
+            display: block;
+            width: 0;
+            height: 100%;
+            border-radius: 0 3px 3px 0;
+            background: linear-gradient(90deg, var(--indigo), var(--cyan));
+            box-shadow: 0 0 18px rgba(34, 211, 238, 0.7);
+            transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .deck-ui {
+            position: fixed;
+            right: 24px;
+            bottom: 22px;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 999px;
+            background: rgba(7, 9, 22, 0.78);
+            box-shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(12px);
+        }
+
+        .deck-counter {
+            min-width: 70px;
+            padding: 0 8px;
+            color: #8d98bd;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            text-align: center;
+        }
+
+        .deck-counter b {
+            color: #eef1ff;
+            font-weight: 600;
+        }
+
+        .deck-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.045);
+            color: #e8ecff;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .deck-btn:hover {
+            border-color: rgba(34, 211, 238, 0.5);
+            background: rgba(34, 211, 238, 0.12);
+        }
+
+        .deck-btn svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        .hint {
+            position: fixed;
+            top: 22px;
+            right: 24px;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            background: rgba(7, 9, 22, 0.62);
+            color: #8d98bd;
+            font-size: 12px;
+            backdrop-filter: blur(10px);
+            animation: hintOut 0.8s ease 8s forwards;
+            pointer-events: none;
+        }
+
+        .hint .kbd {
+            min-width: 22px;
+            height: 22px;
+            font-size: 12px;
+        }
+
+        @keyframes hintOut {
+            to {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.45;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.08);
+            }
+        }
+
+        .fallback-message {
+            display: none;
+        }
+
+        body.impress-not-supported .fallback-message {
+            display: block;
+            max-width: 760px;
+            margin: 24px auto;
+            padding: 18px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            background: rgba(10, 13, 30, 0.9);
+            color: #c3cae6;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        body.impress-not-supported .step {
+            height: auto;
+            min-height: 0;
+            margin: 24px auto;
+            opacity: 1;
+        }
+
+        body.impress-not-supported .deck-ui,
+        body.impress-not-supported .deck-progress,
+        body.impress-not-supported .hint {
+            display: none;
+        }
+
+        body.impress-enabled .fallback-message {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="impress-not-supported">
+
+    <div class="fallback-message">
+        <p>Tu navegador no soporta las transformaciones 3D que necesita esta presentación.
+            Te mostramos las diapositivas en modo lectura.</p>
+    </div>
+
+    <div id="impress" data-transition-duration="1400" data-width="1024" data-height="768" data-max-scale="3" data-min-scale="0" data-perspective="1200">
+
+        <!-- 01 · Portada -->
+        <div id="inicio" class="step" data-x="0" data-y="0" data-scale="1.25">
+            <div class="title-grid">
+                <div>
+                    <span class="tag reveal">Física · Unidad 1</span>
+                    <h1 class="reveal" style="--d: .08s">Cinemática</h1>
+                    <p class="title-sub reveal" style="--d: .16s">El arte de describir el movimiento.</p>
+                    <div class="title-meta reveal" style="--d: .24s">
+                        <span>Posición</span>
+                        <span>Velocidad</span>
+                        <span>Aceleración</span>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal" style="--d: .2s">
+                    <svg viewBox="0 0 320 320" role="img" aria-label="Órbita animada">
+                        <defs>
+                            <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#67e8f9" stop-opacity="1" />
+                                <stop offset="100%" stop-color="#0891b2" stop-opacity="0" />
+                            </radialGradient>
+                        </defs>
+                        <ellipse cx="160" cy="160" rx="132" ry="58" fill="none" stroke="rgba(129,140,248,.28)" stroke-width="1.5" transform="rotate(-28 160 160)" />
+                        <ellipse cx="160" cy="160" rx="104" ry="104" fill="none" stroke="rgba(34,211,238,.16)" stroke-width="1.5" stroke-dasharray="3 8" />
+                        <circle cx="160" cy="160" r="48" fill="url(#coreGlow)" opacity=".8" />
+                        <circle cx="160" cy="160" r="7" fill="#e8ecff" />
+                        <circle cx="160" cy="160" r="13" fill="none" stroke="rgba(232,236,255,.35)" stroke-width="1" />
+                        <circle cx="160" cy="160" r="22" fill="none" stroke="rgba(232,236,255,.12)" stroke-width="1" />
+
+                        <g>
+                            <animateTransform attributeName="transform" type="rotate" from="0 160 160" to="360 160 160" dur="9s" repeatCount="indefinite" />
+                            <circle cx="160" cy="28" r="8" fill="#22d3ee" style="filter: drop-shadow(0 0 10px #22d3ee)" />
+                        </g>
+                        <g>
+                            <animateTransform attributeName="transform" type="rotate" from="360 160 160" to="0 160 160" dur="14s" repeatCount="indefinite" />
+                            <circle cx="160" cy="56" r="5" fill="#e879f9" style="filter: drop-shadow(0 0 8px #e879f9)" />
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="title-foot reveal" style="--d: .35s">
+                <span class="kbd">→</span>
+                <span>para comenzar</span>
+                <span style="opacity:.5">·</span>
+                <span>espacio para avanzar</span>
+            </div>
+        </div>
+
+        <!-- 02 · ¿Qué es la cinemática? -->
+        <div id="que-es" class="step" data-x="1300" data-y="-500">
+            <span class="tag reveal">La pregunta central</span>
+            <h2 class="reveal" style="--d: .06s">¿Qué es la <em>cinemática</em>?</h2>
+            <p class="lead reveal" style="--d: .12s">
+                Es la rama de la mecánica que <strong>describe el movimiento</strong> sin ocuparse
+                de las fuerzas que lo producen. Observa, mide y compara.
+            </p>
+
+            <div class="grid-3">
+                <div class="mini-card reveal" style="--d: .18s">
+                    <span class="num">01 · POSICIÓN</span>
+                    <h3>¿Dónde está?</h3>
+                    <p>Necesitamos un sistema de referencia para ubicar el cuerpo en cada instante.</p>
+                </div>
+                <div class="mini-card reveal" style="--d: .24s">
+                    <span class="num">02 · VELOCIDAD</span>
+                    <h3>¿Cómo se mueve?</h3>
+                    <p>La velocidad indica cuánto cambia la posición por unidad de tiempo.</p>
+                </div>
+                <div class="mini-card reveal" style="--d: .30s">
+                    <span class="num">03 · ACELERACIÓN</span>
+                    <h3>¿Cómo cambia?</h3>
+                    <p>La aceleración describe las variaciones de la velocidad en el tiempo.</p>
+                </div>
+            </div>
+
+            <div class="note reveal" style="--d: .36s">
+                <b>La cinemática responde “cómo ocurre”; la dinámica responde “por qué ocurre”.</b>
+                Aquí trabajaremos con el lenguaje del movimiento: posición, velocidad y aceleración.
+            </div>
+        </div>
+
+        <!-- 03 · Posición y desplazamiento -->
+        <div id="posicion" class="step" data-x="2600" data-y="-800">
+            <span class="tag reveal">Punto de partida</span>
+            <h2 class="reveal" style="--d: .06s">Posición y <em>desplazamiento</em></h2>
+
+            <div class="grid-2">
+                <div>
+                    <ul class="bullets">
+                        <li class="reveal" style="--d: .12s"><strong>Posición ($x$):</strong> ubicación del cuerpo respecto a un origen.</li>
+                        <li class="reveal" style="--d: .18s"><strong>Trayectoria:</strong> la línea que describe el cuerpo al moverse.</li>
+                        <li class="reveal" style="--d: .24s"><strong>Desplazamiento ($\Delta x$):</strong> cambio neto de posición. Es un vector.</li>
+                    </ul>
+                    <div class="formula reveal" style="--d: .3s">
+                        \[\Delta x = x_f - x_i\]
+                    </div>
+                    <p class="step-note reveal" style="--d: .34s">La distancia recorrida es un escalar; el desplazamiento, un vector.</p>
+                </div>
+
+                <div class="reveal" style="--d: .22s">
+                    <svg class="diagram" viewBox="0 0 460 240" role="img" aria-label="Posición y desplazamiento sobre un eje">
+                        <line class="grid-line" x1="40" y1="170" x2="430" y2="170" />
+                        <line class="axis" x1="40" y1="150" x2="430" y2="150" />
+                        <polygon points="430,150 418,144 418,156" fill="rgba(255,255,255,.35)" />
+                        <text x="410" y="182">x (m)</text>
+
+                        <circle class="dot" cx="105" cy="150" r="10" />
+                        <circle class="dot-2" cx="350" cy="150" r="10" />
+                        <text class="label" x="82" y="128">xᵢ</text>
+                        <text class="label" x="330" y="128">x_f</text>
+
+                        <line x1="105" y1="95" x2="350" y2="95" stroke="#22d3ee" stroke-width="1.6" stroke-dasharray="5 5" />
+                        <polygon points="350,95 338,89 338,101" fill="#22d3ee" />
+                        <text class="label" x="198" y="80">Δx = desplazamiento</text>
+
+                        <line x1="105" y1="200" x2="350" y2="200" stroke="rgba(232,121,249,.7)" stroke-width="1.4" stroke-dasharray="2 5" />
+                        <text x="150" y="222" fill="#c084fc">distancia recorrida</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- 04 · Velocidad -->
+        <div id="velocidad" class="step" data-x="3900" data-y="-500">
+            <span class="tag reveal">Rapidez de cambio</span>
+            <h2 class="reveal" style="--d: .06s">Velocidad</h2>
+            <p class="lead reveal" style="--d: .12s">
+                Es la variación de la posición en el tiempo. Su unidad en el SI es el
+                <strong>metro por segundo (m/s)</strong> y es una cantidad vectorial.
+            </p>
+
+            <div class="grid-2" style="margin-top: 22px">
+                <div class="formula-stack">
+                    <div class="formula reveal" style="--d: .16s">
+                        \[v_{\text{media}} = \frac{\Delta x}{\Delta t}\]
+                    </div>
+                    <div class="formula reveal" style="--d: .22s">
+                        \[v = \lim_{\Delta t \to 0} \frac{\Delta x}{\Delta t} = \frac{dx}{dt}\]
+                    </div>
+                    <p class="step-note reveal" style="--d: .26s">La velocidad instantánea es la pendiente de la gráfica posición-tiempo.</p>
+                </div>
+
+                <div class="reveal" style="--d: .2s">
+                    <svg class="diagram" viewBox="0 0 380 260" role="img" aria-label="Gráfica posición contra tiempo">
+                        <line class="grid-line" x1="55" y1="30" x2="55" y2="205" />
+                        <line class="grid-line" x1="55" y1="205" x2="345" y2="205" />
+                        <line class="axis" x1="55" y1="205" x2="345" y2="205" />
+                        <line class="axis" x1="55" y1="205" x2="55" y2="30" />
+                        <text x="300" y="230">t</text>
+                        <text x="27" y="45">x</text>
+
+                        <line class="curve" x1="75" y1="178" x2="315" y2="52" />
+                        <line x1="175" y1="142" x2="250" y2="142" stroke="rgba(255,255,255,.25)" stroke-width="1" stroke-dasharray="4 5" />
+                        <line x1="250" y1="142" x2="250" y2="106" stroke="rgba(255,255,255,.25)" stroke-width="1" stroke-dasharray="4 5" />
+                        <circle class="dot" cx="250" cy="106" r="6" />
+                        <text class="label" x="185" y="184">pendiente = v</text>
+
+                        <line x1="75" y1="178" x2="150" y2="152" stroke="#e879f9" stroke-width="2" />
+                        <circle cx="150" cy="152" r="5" fill="#e879f9" />
+                        <text x="88" y="165" fill="#e879f9">Δx</text>
+                        <text x="157" y="130" fill="#e879f9">Δt</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="stat-row">
+                <div class="stat reveal" style="--d: .3s"><b>m/s</b><span>Unidad del SI para la velocidad.</span></div>
+                <div class="stat reveal" style="--d: .34s"><b>Vector</b><span>Tiene módulo, dirección y sentido.</span></div>
+                <div class="stat reveal" style="--d: .38s"><b>Signo</b><span>Indica el sentido del movimiento.</span></div>
+            </div>
+        </div>
+
+        <!-- 05 · Aceleración -->
+        <div id="aceleracion" class="step" data-x="4800" data-y="500">
+            <span class="tag reveal">El cambio de la velocidad</span>
+            <h2 class="reveal" style="--d: .06s">Aceleración</h2>
+            <p class="lead reveal" style="--d: .12s">
+                Es la variación de la velocidad por unidad de tiempo. No basta con ir rápido:
+                lo que importa es <strong>cómo cambia</strong> esa velocidad.
+            </p>
+
+            <div class="grid-2" style="margin-top: 20px">
+                <div>
+                    <div class="formula reveal" style="--d: .16s">
+                        \[a_{\text{media}} = \frac{\Delta v}{\Delta t}\]
+                    </div>
+                    <div class="formula reveal" style="--d: .22s">
+                        \[a = \frac{dv}{dt}\]
+                    </div>
+                    <p class="step-note reveal" style="--d: .26s">Unidad en el SI: metro por segundo al cuadrado (m/s²).</p>
+                </div>
+
+                <div>
+                    <div class="grid-3" style="grid-template-columns: 1fr; gap: 10px; margin-top: 0">
+                        <div class="mini-card reveal" style="--d: .18s">
+                            <span class="num">AUMENTA</span>
+                            <h3>La velocidad crece</h3>
+                            <p>La aceleración va en el mismo sentido que el movimiento.</p>
+                        </div>
+                        <div class="mini-card reveal" style="--d: .24s">
+                            <span class="num">DISMINUYE</span>
+                            <h3>La velocidad decrece</h3>
+                            <p>La aceleración se opone al sentido del movimiento.</p>
+                        </div>
+                        <div class="mini-card reveal" style="--d: .30s">
+                            <span class="num">CAMBIA DE DIRECCIÓN</span>
+                            <h3>Movimiento curvo</h3>
+                            <p>Incluso con rapidez constante, la dirección puede cambiar.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 06 · MRU -->
+        <div id="mru" class="step" data-x="4800" data-y="1700">
+            <span class="tag reveal">Movimiento rectilíneo uniforme</span>
+            <h2 class="reveal" style="--d: .06s">MRU: velocidad <em>constante</em></h2>
+
+            <div class="grid-2">
+                <div>
+                    <p class="lead reveal" style="--d: .1s">
+                        El cuerpo se mueve en línea recta con velocidad constante.
+                        Recorre distancias iguales en tiempos iguales y su aceleración es cero.
+                    </p>
+                    <div class="formula reveal" style="--d: .16s">
+                        \[x = x_0 + v\,t\]
+                    </div>
+                    <ul class="bullets" style="margin-top: 16px">
+                        <li class="reveal" style="--d: .2s"><strong>Velocidad constante:</strong> $v = \text{cte}$</li>
+                        <li class="reveal" style="--d: .24s"><strong>Aceleración nula:</strong> $a = 0$</li>
+                        <li class="reveal" style="--d: .28s">La gráfica <strong>x–t</strong> es una línea recta.</li>
+                    </ul>
+                </div>
+
+                <div class="reveal" style="--d: .2s">
+                    <svg class="diagram" viewBox="0 0 420 300" role="img" aria-label="Gráficas del MRU">
+                        <text class="label" x="30" y="24">Posición vs. tiempo</text>
+                        <line class="axis" x1="50" y1="135" x2="380" y2="135" />
+                        <line class="axis" x1="50" y1="135" x2="50" y2="45" />
+                        <text x="350" y="158">t</text>
+                        <text x="22" y="58">x</text>
+                        <line class="curve" x1="65" y1="125" x2="350" y2="60" />
+                        <circle class="dot" cx="210" cy="92" r="5" />
+
+                        <text class="label" x="30" y="195">Velocidad vs. tiempo</text>
+                        <line class="axis" x1="50" y1="285" x2="380" y2="285" />
+                        <line class="axis" x1="50" y1="285" x2="50" y2="215" />
+                        <text x="350" y="308">t</text>
+                        <text x="22" y="228">v</text>
+                        <line class="curve" x1="65" y1="245" x2="350" y2="245" />
+                        <text x="150" y="236" fill="#22d3ee">v = constante</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- 07 · MRUA -->
+        <div id="mrua" class="step" data-x="3900" data-y="2800">
+            <span class="tag reveal">Movimiento rectilíneo uniformemente acelerado</span>
+            <h2 class="reveal" style="--d: .06s">MRUA: aceleración <em>constante</em></h2>
+
+            <div class="grid-2">
+                <div class="formula-stack">
+                    <div class="formula reveal" style="--d: .1s">
+                        \[v = v_0 + a\,t\]
+                    </div>
+                    <div class="formula reveal" style="--d: .16s">
+                        \[x = x_0 + v_0 t + \frac{1}{2}a t^2\]
+                    </div>
+                    <div class="formula reveal" style="--d: .22s">
+                        \[v^2 = v_0^2 + 2a\Delta x\]
+                    </div>
+                    <p class="step-note reveal" style="--d: .26s">La aceleración permanece constante; la velocidad cambia de forma lineal.</p>
+                </div>
+
+                <div class="reveal" style="--d: .2s">
+                    <svg class="diagram" viewBox="0 0 420 300" role="img" aria-label="Gráficas del MRUA">
+                        <text class="label" x="30" y="24">Velocidad vs. tiempo</text>
+                        <line class="axis" x1="50" y1="135" x2="380" y2="135" />
+                        <line class="axis" x1="50" y1="135" x2="50" y2="45" />
+                        <text x="350" y="158">t</text>
+                        <text x="22" y="58">v</text>
+                        <line class="curve" x1="65" y1="120" x2="340" y2="58" />
+                        <polygon class="area" points="65,120 340,58 340,135 65,135" />
+                        <text x="188" y="112" fill="#22d3ee">área = Δx</text>
+
+                        <text class="label" x="30" y="195">Posición vs. tiempo</text>
+                        <line class="axis" x1="50" y1="285" x2="380" y2="285" />
+                        <line class="axis" x1="50" y1="285" x2="50" y2="215" />
+                        <text x="350" y="308">t</text>
+                        <text x="22" y="228">x</text>
+                        <path class="curve" d="M 65 280 Q 210 280 340 224" />
+                        <text x="230" y="262" fill="#22d3ee">curva</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- 08 · Caída libre -->
+        <div id="caida-libre" class="step" data-x="2600" data-y="3300">
+            <span class="tag reveal">Un caso particular del MRUA</span>
+            <h2 class="reveal" style="--d: .06s">Caída <em>libre</em></h2>
+
+            <div class="grid-2">
+                <div>
+                    <p class="lead reveal" style="--d: .1s">
+                        Cerca de la superficie terrestre, todo cuerpo cae con la misma aceleración
+                        si despreciamos el aire: <strong>$g \approx 9.8\ \text{m/s}^2$</strong>.
+                    </p>
+                    <div class="formula reveal" style="--d: .16s">
+                        \[v = v_0 - g\,t\]
+                    </div>
+                    <div class="formula reveal" style="--d: .22s">
+                        \[y = y_0 + v_0 t - \frac{1}{2}g t^2\]
+                    </div>
+                    <p class="step-note reveal" style="--d: .26s">El signo negativo indica que la aceleración apunta hacia abajo.</p>
+                </div>
+
+                <div class="reveal" style="--d: .2s">
+                    <svg class="diagram" viewBox="0 0 360 340" role="img" aria-label="Cuerpo en caída libre">
+                        <line x1="70" y1="40" x2="290" y2="40" stroke="rgba(255,255,255,.22)" stroke-width="2" />
+                        <line x1="70" y1="40" x2="70" y2="300" stroke="rgba(255,255,255,.10)" stroke-width="1" stroke-dasharray="4 6" />
+                        <line x1="290" y1="40" x2="290" y2="300" stroke="rgba(255,255,255,.10)" stroke-width="1" stroke-dasharray="4 6" />
+
+                        <circle cx="180" cy="40" r="34" fill="rgba(129,140,248,.08)" stroke="rgba(129,140,248,.25)" />
+                        <circle cx="180" cy="40" r="24" fill="none" stroke="rgba(34,211,238,.25)" stroke-dasharray="2 5" />
+
+                        <circle r="11" fill="#22d3ee" style="filter: drop-shadow(0 0 12px #22d3ee)">
+                            <animate attributeName="cy" values="40;285;40" dur="3.2s" repeatCount="indefinite" keyTimes="0;0.65;1" calcMode="spline" keySplines="0.4 0 1 1; 0 0 0.6 1" />
+                        </circle>
+
+                        <line x1="245" y1="85" x2="245" y2="250" stroke="#e879f9" stroke-width="1.5" marker-end="url(#arrowDown)" />
+                        <defs>
+                            <marker id="arrowDown" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+                                <path d="M 0 0 L 8 4 L 0 8 z" fill="#e879f9" />
+                            </marker>
+                        </defs>
+                        <text x="258" y="172" fill="#e879f9">g</text>
+                        <text x="120" y="322">aceleración hacia abajo</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- 09 · Tiro parabólico -->
+        <div id="parabolico" class="step" data-x="1300" data-y="2800">
+            <span class="tag reveal">Dos movimientos a la vez</span>
+            <h2 class="reveal" style="--d: .06s">Tiro <em>parabólico</em></h2>
+
+            <div class="grid-2">
+                <div>
+                    <p class="lead reveal" style="--d: .1s">
+                        Se combinan un MRU horizontal y un MRUA vertical. La gravedad solo
+                        actúa sobre la componente vertical.
+                    </p>
+                    <div class="formula-stack">
+                        <div class="formula reveal" style="--d: .16s">
+                            \[x = (v_0\cos\theta)\,t\]
+                        </div>
+                        <div class="formula reveal" style="--d: .22s">
+                            \[y = (v_0\sin\theta)\,t - \frac{1}{2}g t^2\]
+                        </div>
+                    </div>
+                    <p class="step-note reveal" style="--d: .26s">La componente horizontal $v_x$ permanece constante si no hay aire.</p>
+                </div>
+
+                <div class="reveal" style="--d: .2s">
+                    <svg class="diagram" viewBox="0 0 440 320" role="img" aria-label="Trayectoria parabólica">
+                        <line class="axis" x1="40" y1="270" x2="410" y2="270" />
+                        <line class="axis" x1="40" y1="270" x2="40" y2="50" />
+                        <text x="382" y="295">x</text>
+                        <text x="14" y="62">y</text>
+
+                        <line x1="40" y1="245" x2="410" y2="245" stroke="rgba(255,255,255,.07)" stroke-width="1" />
+                        <line x1="40" y1="190" x2="410" y2="190" stroke="rgba(255,255,255,.07)" stroke-width="1" />
+                        <line x1="40" y1="135" x2="410" y2="135" stroke="rgba(255,255,255,.07)" stroke-width="1" />
+                        <line x1="40" y1="80" x2="410" y2="80" stroke="rgba(255,255,255,.07)" stroke-width="1" />
+
+                        <path id="parabolaPath" class="curve" d="M 62 250 Q 230 20 398 250" />
+                        <line x1="62" y1="250" x2="140" y2="206" stroke="#22d3ee" stroke-width="2" />
+                        <line x1="62" y1="250" x2="128" y2="250" stroke="#e879f9" stroke-width="2" stroke-dasharray="4 4" />
+                        <text x="90" y="218" fill="#22d3ee">v₀</text>
+                        <text x="130" y="266" fill="#e879f9">vₓ</text>
+
+                        <circle r="8" fill="#e8ecff" style="filter: drop-shadow(0 0 10px #22d3ee)">
+                            <animateMotion dur="4.5s" repeatCount="indefinite" rotate="auto">
+                                <mpath href="#parabolaPath" />
+                            </animateMotion>
+                        </circle>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10 · Movimiento circular -->
+        <div id="circular" class="step" data-x="0" data-y="1700">
+            <span class="tag reveal">Movimiento con dirección cambiante</span>
+            <h2 class="reveal" style="--d: .06s">Movimiento <em>circular</em></h2>
+
+            <div class="grid-2">
+                <div>
+                    <ul class="bullets">
+                        <li class="reveal" style="--d: .1s"><strong>Período ($T$):</strong> tiempo que tarda una vuelta completa.</li>
+                        <li class="reveal" style="--d: .16s"><strong>Frecuencia ($f$):</strong> vueltas por segundo; $f = 1/T$.</li>
+                        <li class="reveal" style="--d: .22s"><strong>Velocidad angular ($\omega$):</strong> $\omega = 2\pi/T$.</li>
+                    </ul>
+                    <div class="formula reveal" style="--d: .28s">
+                        \[v = \omega r \qquad a_c = \frac{v^2}{r}\]
+                    </div>
+                    <p class="step-note reveal" style="--d: .32s">Aunque la rapidez sea constante, la dirección cambia: existe aceleración centrípeta.</p>
+                </div>
+
+                <div class="reveal" style="--d: .2s">
+                    <svg class="diagram" viewBox="0 0 360 320" role="img" aria-label="Movimiento circular">
+                        <ellipse cx="180" cy="155" rx="125" ry="70" fill="none" stroke="rgba(129,140,248,.18)" stroke-width="1" stroke-dasharray="3 7" />
+                        <circle cx="180" cy="155" r="112" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1" />
+                        <circle cx="180" cy="155" r="8" fill="#e8ecff" />
+                        <circle cx="180" cy="155" r="22" fill="rgba(129,140,248,.08)" stroke="rgba(129,140,248,.25)" />
+
+                        <g>
+                            <animateTransform attributeName="transform" type="rotate" from="0 180 155" to="360 180 155" dur="6s" repeatCount="indefinite" />
+                            <line x1="180" y1="155" x2="180" y2="43" stroke="#22d3ee" stroke-width="2" />
+                            <circle cx="180" cy="43" r="9" fill="#22d3ee" style="filter: drop-shadow(0 0 10px #22d3ee)" />
+                        </g>
+
+                        <line x1="180" y1="155" x2="180" y2="67" stroke="rgba(232,121,249,.65)" stroke-width="1.5" stroke-dasharray="4 4" />
+                        <text x="190" y="105" fill="#e879f9">r</text>
+                        <text x="245" y="58" fill="#22d3ee">v</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- 11 · Resumen -->
+        <div id="resumen" class="step" data-x="-1100" data-y="500">
+            <span class="tag reveal">Mapa de bolsillo</span>
+            <h2 class="reveal" style="--d: .06s">Resumen de <em>fórmulas</em></h2>
+
+            <table class="summary-table reveal" style="--d: .12s">
+                <thead>
+                    <tr>
+                        <th>Movimiento</th>
+                        <th>Idea clave</th>
+                        <th>Ecuación</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Velocidad media</td>
+                        <td>Cambio de posición en el tiempo</td>
+                        <td>\(v_m = \Delta x / \Delta t\)</td>
+                    </tr>
+                    <tr>
+                        <td>MRU</td>
+                        <td>Velocidad constante, $a = 0$</td>
+                        <td>\(x = x_0 + vt\)</td>
+                    </tr>
+                    <tr>
+                        <td>MRUA</td>
+                        <td>Aceleración constante</td>
+                        <td>\(v = v_0 + at\)</td>
+                    </tr>
+                    <tr>
+                        <td>Caída libre</td>
+                        <td>MRUA con $a = -g$</td>
+                        <td>\(y = y_0 + v_0t - \tfrac{1}{2}gt^2\)</td>
+                    </tr>
+                    <tr>
+                        <td>Tiro parabólico</td>
+                        <td>MRU horizontal + MRUA vertical</td>
+                        <td>\(y = (v_0\sin\theta)t - \tfrac{1}{2}gt^2\)</td>
+                    </tr>
+                    <tr>
+                        <td>Circular</td>
+                        <td>Dirección cambiante</td>
+                        <td>\(a_c = v^2 / r\)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="step-note reveal" style="--d: .3s">No memorices sin contexto: identifica qué permanece constante en cada movimiento.</p>
+        </div>
+
+        <!-- 12 · Cierre / vista general -->
+        <div id="overview" class="step" data-x="2400" data-y="1500" data-scale="7">
+            <span class="tag reveal">Fin del recorrido</span>
+            <p class="quote reveal" style="--d: .08s">
+                El movimiento se entiende cuando aprendes a <em>describirlo</em>:
+                dónde está, cómo cambia y hacia dónde va.
+            </p>
+            <div class="actions reveal" style="--d: .18s">
+                <button class="btn primary" type="button" onclick="impress().goto(0)">
+                    ↺ Repetir presentación
+                </button>
+                <a class="btn" href="../../cinematica/cinematica.html">
+                    Ver apuntes de cinemática
+                </a>
+                <a class="btn" href="../../index.html">
+                    Volver al inicio
+                </a>
+            </div>
+            <p class="step-note reveal" style="--d: .24s">FísicaLab · Cinemática · Unidad 1</p>
+        </div>
+
+    </div>
+
+    <!-- Barra de progreso -->
+    <div class="deck-progress" aria-hidden="true"><span id="deckProgress"></span></div>
+
+    <!-- Pista de navegación -->
+    <div class="hint" aria-hidden="true">
+        <span class="kbd">←</span>
+        <span class="kbd">→</span>
+        <span>para navegar</span>
+    </div>
+
+    <!-- Controles personalizados -->
+    <nav class="deck-ui" aria-label="Controles de la presentación">
+        <div class="deck-counter"><b id="deckCurrent">01</b> / <span id="deckTotal">12</span></div>
+        <button class="deck-btn" id="deckPrev" type="button" aria-label="Diapositiva anterior">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 18l-6-6 6-6" />
+            </svg>
+        </button>
+        <button class="deck-btn" id="deckNext" type="button" aria-label="Diapositiva siguiente">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6" />
+            </svg>
+        </button>
+        <button class="deck-btn" id="deckFull" type="button" aria-label="Pantalla completa">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+            </svg>
+        </button>
+    </nav>
+
+    <script src="../../impress/js/impress.js"></script>
+    <script>
+        (function () {
+            var api = impress();
+            api.init();
+
+            var steps = Array.prototype.slice.call(document.querySelectorAll("#impress .step"));
+            var current = document.getElementById("deckCurrent");
+            var total = document.getElementById("deckTotal");
+            var progress = document.getElementById("deckProgress");
+
+            total.textContent = steps.length < 10 ? "0" + steps.length : String(steps.length);
+
+            function updateUI(step) {
+                var index = steps.indexOf(step);
+                if (index < 0) return;
+                current.textContent = index + 1 < 10 ? "0" + (index + 1) : String(index + 1);
+                progress.style.width = ((index + 1) / steps.length * 100) + "%";
+            }
+
+            document.addEventListener("impress:stepenter", function (event) {
+                updateUI(event.target);
+            });
+
+            updateUI(steps[0]);
+
+            document.getElementById("deckPrev").addEventListener("click", function () {
+                api.prev();
+            });
+
+            document.getElementById("deckNext").addEventListener("click", function () {
+                api.next();
+            });
+
+            document.getElementById("deckFull").addEventListener("click", function () {
+                if (!document.fullscreenElement) {
+                    if (document.documentElement.requestFullscreen) {
+                        document.documentElement.requestFullscreen();
+                    }
+                } else if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>
