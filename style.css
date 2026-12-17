@@ -103,3 +103,235 @@
      margin: 0 8px;
      color: #94A3B8;
  }
+/* ============================================================
+   TEMA OSCURO (html.dark)
+   La portada usa utilidades de Tailwind; aquí se remapean los
+   colores claros a la paleta oscura sin duplicar el marcado.
+   ============================================================ */
+
+html.dark {
+    color-scheme: dark;
+}
+
+html.dark ::selection {
+    background: #3730A3;
+    color: #E0E7FF;
+}
+
+html.dark ::-webkit-scrollbar-track {
+    background: #0B1220;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+    background: #27364F;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+    background: #3B4D6B;
+}
+
+/* --- Icono del botón de tema --- */
+.theme-icon-sun {
+    display: none;
+}
+
+html.dark .theme-icon-sun {
+    display: block;
+}
+
+html.dark .theme-icon-moon {
+    display: none;
+}
+
+/* --- Superficies --- */
+html.dark body,
+html.dark .bg-white {
+    background-color: #0F172A;
+}
+
+html.dark .bg-white\/90 {
+    background-color: rgba(11, 18, 32, 0.88);
+}
+
+html.dark .bg-slate-50 {
+    background-color: #0A101D;
+}
+
+html.dark .bg-slate-100 {
+    background-color: #1E293B;
+}
+
+html.dark .bg-slate-900 {
+    background-color: #111C33;
+}
+
+html.dark .bg-indigo-50,
+html.dark .bg-indigo-100 {
+    background-color: rgba(99, 102, 241, 0.18);
+}
+
+html.dark .bg-blue-50 {
+    background-color: rgba(59, 130, 246, 0.18);
+}
+
+html.dark .bg-orange-50 {
+    background-color: rgba(249, 115, 22, 0.18);
+}
+
+html.dark .bg-green-50 {
+    background-color: rgba(34, 197, 94, 0.18);
+}
+
+html.dark .bg-purple-50 {
+    background-color: rgba(168, 85, 247, 0.18);
+}
+
+html.dark .bg-amber-50 {
+    background-color: rgba(245, 158, 11, 0.18);
+}
+
+html.dark .bg-amber-100 {
+    background-color: rgba(245, 158, 11, 0.2);
+}
+
+html.dark .bg-red-50 {
+    background-color: rgba(239, 68, 68, 0.18);
+}
+
+html.dark .bg-teal-50 {
+    background-color: rgba(20, 184, 166, 0.18);
+}
+
+html.dark .bg-fuchsia-50 {
+    background-color: rgba(217, 70, 239, 0.18);
+}
+
+/* --- Bordes --- */
+html.dark .border-slate-100 {
+    border-color: #16223A;
+}
+
+html.dark .border-slate-200 {
+    border-color: #1E293B;
+}
+
+html.dark .border-indigo-200 {
+    border-color: rgba(129, 140, 248, 0.5);
+}
+
+/* --- Textos --- */
+html.dark .text-slate-900 {
+    color: #F1F5F9;
+}
+
+html.dark .text-slate-800 {
+    color: #E2E8F0;
+}
+
+html.dark .text-slate-700 {
+    color: #CBD5E1;
+}
+
+html.dark .text-slate-600 {
+    color: #B6C2D4;
+}
+
+html.dark .text-slate-500 {
+    color: #94A3B8;
+}
+
+html.dark .text-slate-400 {
+    color: #8B9BB4;
+}
+
+html.dark .text-indigo-600 {
+    color: #A5B4FC;
+}
+
+html.dark .text-orange-600 {
+    color: #FB923C;
+}
+
+html.dark .text-amber-600 {
+    color: #FBBF24;
+}
+
+html.dark .text-amber-700 {
+    color: #FCD34D;
+}
+
+html.dark .text-blue-600 {
+    color: #60A5FA;
+}
+
+html.dark .text-green-600 {
+    color: #4ADE80;
+}
+
+html.dark .text-purple-600 {
+    color: #C084FC;
+}
+
+html.dark .text-red-600 {
+    color: #F87171;
+}
+
+html.dark .text-teal-600 {
+    color: #2DD4BF;
+}
+
+html.dark .text-fuchsia-600 {
+    color: #E879F9;
+}
+
+/* --- Hover --- */
+html.dark .hover\:bg-slate-50:hover {
+    background-color: #17233C;
+}
+
+html.dark .hover\:bg-slate-100:hover {
+    background-color: #1E293B;
+}
+
+html.dark .hover\:border-indigo-200:hover {
+    border-color: rgba(129, 140, 248, 0.55);
+}
+
+html.dark .hover\:border-slate-300:hover {
+    border-color: #475569;
+}
+
+html.dark .hover\:text-indigo-600:hover,
+html.dark .group:hover .group-hover\:text-indigo-600 {
+    color: #C7D2FE;
+}
+
+html.dark .card-lift:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.45), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+}
+
+/* --- Formularios --- */
+html.dark input.bg-slate-50,
+html.dark select.bg-slate-50,
+html.dark textarea.bg-slate-50 {
+    background-color: #0B1220;
+    border-color: #334155;
+    color: #F1F5F9;
+}
+
+html.dark .placeholder-slate-400::placeholder {
+    color: #64748B;
+}
+
+/* --- Acento de navegación --- */
+html.dark .nav-link::after {
+    background: #818CF8;
+}
+
+/* --- Transición suave al cambiar de tema --- */
+html.theme-anim,
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, fill 0.25s ease, stroke 0.25s ease !important;
+}

@@ -6,13 +6,23 @@ const menuToggle = document.getElementById("menuToggle");
 const mobileMenu = document.getElementById("mobileMenu");
 let menuOpen = false;
 
+function setMenuIcon(open) {
+  // Lucide sustituye el <i> original por un <svg id="menuIcon">, así que lo buscamos por id
+  const icon = document.getElementById("menuIcon");
+  if (!icon) return;
+  icon.setAttribute("data-lucide", open ? "x" : "menu");
+  const classes = (icon.getAttribute("class") || "")
+    .split(/\s+/)
+    .filter((c) => c && !c.startsWith("lucide"));
+  icon.setAttribute("class", classes.join(" "));
+  lucide.createIcons();
+}
+
 menuToggle.addEventListener("click", () => {
   menuOpen = !menuOpen;
   mobileMenu.classList.toggle("open", menuOpen);
-  // Swap icon
-  const icon = menuToggle.querySelector("i");
-  icon.setAttribute("data-lucide", menuOpen ? "x" : "menu");
-  lucide.createIcons();
+  menuToggle.setAttribute("aria-label", menuOpen ? "Cerrar menú" : "Abrir menú");
+  setMenuIcon(menuOpen);
 });
 
 // Close mobile menu on link click
@@ -20,9 +30,8 @@ mobileMenu.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
     menuOpen = false;
     mobileMenu.classList.remove("open");
-    const icon = menuToggle.querySelector("i");
-    icon.setAttribute("data-lucide", "menu");
-    lucide.createIcons();
+    menuToggle.setAttribute("aria-label", "Abrir menú");
+    setMenuIcon(false);
   });
 });
 
@@ -49,8 +58,9 @@ fadeEls.forEach((el) => observer.observe(el));
 const sections = document.querySelectorAll("section[id]");
 const navLinks = document.querySelectorAll(".nav-link");
 
-window.addEventListener("scroll", () => {
-  let current = "";
+function updateActiveNav() {
+  // La primera sección visible es #temas (la portada arranca en las tarjetas)
+  let current = "temas";
   sections.forEach((section) => {
     const top = section.offsetTop - 100;
     if (scrollY >= top) {
@@ -60,15 +70,42 @@ window.addEventListener("scroll", () => {
 
   navLinks.forEach((link) => {
     link.classList.remove("active");
-    const href = link.getAttribute("href");
-    if (
-      href === "#" + current ||
-      (current === "inicio" && href === "#inicio")
-    ) {
+    if (link.getAttribute("href") === "#" + current) {
       link.classList.add("active");
     }
   });
-});
+}
+
+window.addEventListener("scroll", updateActiveNav);
+updateActiveNav();
+
+// ---- Theme toggle (claro / oscuro) ----
+const themeToggle = document.getElementById("themeToggle");
+const root = document.documentElement;
+
+function syncThemeButton() {
+  if (!themeToggle) return;
+  const dark = root.classList.contains("dark");
+  const label = dark ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
+  themeToggle.setAttribute("aria-label", label);
+  themeToggle.setAttribute("title", label);
+  themeToggle.setAttribute("aria-pressed", String(dark));
+}
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const dark = root.classList.toggle("dark");
+    try {
+      localStorage.setItem("fisicalab-theme", dark ? "dark" : "light");
+    } catch (e) {}
+    syncThemeButton();
+
+    // Transición breve solo al hacer clic (no al cargar la página)
+    root.classList.add("theme-anim");
+    window.setTimeout(() => root.classList.remove("theme-anim"), 300);
+  });
+  syncThemeButton();
+}
 
 // ---- Toast ----
 function showToast(msg) {

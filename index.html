@@ -4,7 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Física — Sitio de Estudio</title>
+    <!-- Tema (oscuro/claro): se aplica antes de pintar para evitar parpadeo -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("fisicalab-theme");
+          var dark = stored
+            ? stored === "dark"
+            : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { darkMode: "class" };
+    </script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
@@ -37,7 +52,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="flex items-center justify-between h-16">
           <!-- Logo -->
-          <a href="#inicio" class="flex items-center gap-2.5 group">
+          <a href="#temas" class="flex items-center gap-2.5 group">
             <div
               class="w-9 h-9 bg-indigo-600 rounded-lg flex items-center justify-center group-hover:bg-indigo-500 transition-colors"
             >
@@ -51,13 +66,8 @@
           <!-- Desktop Nav -->
           <nav class="hidden md:flex items-center gap-1">
             <a
-              href="#inicio"
-              class="nav-link active px-3 py-2 text-sm font-medium text-slate-900 hover:text-indigo-600 transition-colors rounded-lg hover:bg-slate-50"
-              >Inicio</a
-            >
-            <a
               href="#temas"
-              class="nav-link px-3 py-2 text-sm font-medium text-slate-500 hover:text-indigo-600 transition-colors rounded-lg hover:bg-slate-50"
+              class="nav-link active px-3 py-2 text-sm font-medium text-slate-900 hover:text-indigo-600 transition-colors rounded-lg hover:bg-slate-50"
               >Temas</a
             >
             <a
@@ -85,8 +95,8 @@
             >
           </nav>
 
-          <!-- CTA + Mobile Toggle -->
-          <div class="flex items-center gap-3">
+          <!-- CTA + Theme toggle + Mobile Toggle -->
+          <div class="flex items-center gap-2 sm:gap-3">
             <a
               href="#simulaciones"
               class="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-500 transition-colors shadow-sm"
@@ -95,7 +105,18 @@
               Explorar Sims
             </a>
             <button
+              id="themeToggle"
+              type="button"
+              aria-label="Cambiar a tema oscuro"
+              title="Cambiar tema"
+              class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors"
+            >
+              <i data-lucide="moon" class="w-5 h-5 theme-icon-moon"></i>
+              <i data-lucide="sun" class="w-5 h-5 theme-icon-sun"></i>
+            </button>
+            <button
               id="menuToggle"
+              aria-label="Abrir menú"
               class="md:hidden p-2 rounded-lg hover:bg-slate-100 transition-colors"
             >
               <i
@@ -114,13 +135,8 @@
         >
           <nav class="py-3 space-y-1">
             <a
-              href="#inicio"
-              class="block px-3 py-2.5 text-sm font-medium text-slate-900 hover:bg-slate-50 rounded-lg"
-              >Inicio</a
-            >
-            <a
               href="#temas"
-              class="block px-3 py-2.5 text-sm font-medium text-slate-500 hover:bg-slate-50 rounded-lg"
+              class="block px-3 py-2.5 text-sm font-medium text-slate-900 hover:bg-slate-50 rounded-lg"
               >Temas</a
             >
             <a
@@ -162,162 +178,28 @@
     <div class="bg-slate-50 border-b border-slate-100">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5">
         <div class="flex items-center text-xs text-slate-400">
-          <span class="breadcrumb-sep"
-            ><a href="#inicio" class="hover:text-indigo-600 transition-colors"
-              >FísicaLab</a
-            ></span
+          <span class="breadcrumb-sep text-slate-500 font-medium"
+            >FísicaLab</span
           >
           <span class="text-slate-700 font-medium">Página principal</span>
         </div>
       </div>
     </div>
 
-    <!-- ===================== HERO ===================== -->
-    <section id="inicio" class="relative overflow-hidden bg-white">
-      <!-- Background decoration -->
-      <div class="absolute inset-0 overflow-hidden pointer-events-none">
-        <div
-          class="absolute -top-40 -right-40 w-[500px] h-[500px] bg-indigo-50 rounded-full blur-3xl opacity-60"
-        ></div>
-        <div
-          class="absolute -bottom-20 -left-20 w-[350px] h-[350px] bg-blue-50 rounded-full blur-3xl opacity-40"
-        ></div>
-      </div>
-
-      <div
-        class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-20 lg:pt-24 lg:pb-28"
-      >
-        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <!-- Text -->
-          <div class="fade-up">
-            <div
-              class="inline-flex items-center gap-2 px-3 py-1.5 bg-indigo-50 border border-indigo-100 rounded-full text-xs font-semibold text-indigo-600 mb-6"
-            >
-              <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
-              Portal educativo de Física
-            </div>
-            <h1
-              class="text-4xl sm:text-5xl lg:text-6xl font-semibold text-slate-900 tracking-tight leading-[1.1] mb-6"
-            >
-              Explora la física
-              <span class="text-indigo-600">interactivamente</span>
-            </h1>
-            <p class="text-lg text-slate-500 leading-relaxed mb-8 max-w-lg">
-              Simulaciones, teoría y recursos para comprender los fundamentos de
-              la mecánica clásica. Aprende haciendo, visualiza los conceptos que
-              los libros solo describen.
-            </p>
-            <div class="flex flex-wrap gap-3">
-              <a
-                href="#simulaciones"
-                class="inline-flex items-center gap-2 px-6 py-3 bg-slate-900 text-white text-sm font-medium rounded-xl hover:bg-slate-800 transition-colors shadow-lg shadow-slate-200"
-              >
-                <i data-lucide="play-circle" class="w-4 h-4"></i>
-                Ver simulaciones
-              </a>
-              <a
-                href="#temas"
-                class="inline-flex items-center gap-2 px-6 py-3 bg-white text-slate-700 text-sm font-medium rounded-xl border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-all"
-              >
-                <i data-lucide="book-open" class="w-4 h-4"></i>
-                Explorar temas
-              </a>
-            </div>
-
-            <!-- Quick stats -->
-            <div
-              class="flex items-center gap-8 mt-10 pt-8 border-t border-slate-100"
-            >
-              <div>
-                <div class="text-2xl font-semibold text-slate-900">6+</div>
-                <div class="text-xs text-slate-400 mt-0.5">Simulaciones</div>
-              </div>
-              <div class="w-px h-10 bg-slate-200"></div>
-              <div>
-                <div class="text-2xl font-semibold text-slate-900">4</div>
-                <div class="text-xs text-slate-400 mt-0.5">
-                  Unidades temáticas
-                </div>
-              </div>
-              <div class="w-px h-10 bg-slate-200"></div>
-              <div>
-                <div class="text-2xl font-semibold text-slate-900">100%</div>
-                <div class="text-xs text-slate-400 mt-0.5">Gratuito</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Hero Image / Visual -->
-          <div class="fade-up relative">
-            <div
-              class="relative rounded-3xl overflow-hidden shadow-2xl shadow-slate-200/50"
-            >
-              <img
-                src="https://picsum.photos/seed/physics-lab-hero/700/520.jpg"
-                alt="Laboratorio de física"
-                class="w-full h-[400px] lg:h-[520px] object-cover"
-              />
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent"
-              ></div>
-              <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
-                <div class="flex items-center gap-3 mb-2">
-                  <div
-                    class="w-2 h-2 bg-green-400 rounded-full animate-pulse"
-                  ></div>
-                  <span class="text-white/80 text-xs font-medium"
-                    >Simulación activa</span
-                  >
-                </div>
-                <h3 class="text-white text-xl font-semibold">
-                  Máquina de Atwood
-                </h3>
-                <p class="text-white/70 text-sm mt-1">
-                  Experimenta con masas y gravedad en tiempo real
-                </p>
-              </div>
-            </div>
-
-            <!-- Floating badge -->
-            <div
-              class="absolute -top-4 -right-4 sm:-right-6 bg-white rounded-2xl shadow-lg shadow-slate-200/50 p-4 border border-slate-100"
-            >
-              <div class="flex items-center gap-3">
-                <div
-                  class="w-10 h-10 bg-green-50 rounded-xl flex items-center justify-center"
-                >
-                  <i
-                    data-lucide="check-circle"
-                    class="w-5 h-5 text-green-600"
-                  ></i>
-                </div>
-                <div>
-                  <div class="text-sm font-semibold text-slate-900">
-                    Interactivas
-                  </div>
-                  <div class="text-xs text-slate-400">Todas las sims</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ===================== TEMAS PRINCIPALES ===================== -->
-    <section id="temas" class="bg-slate-50 py-20 lg:py-24">
+    <section id="temas" class="bg-slate-50 pt-12 pb-20 lg:pt-16 lg:pb-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <!-- Section Header -->
-        <div class="text-center max-w-2xl mx-auto mb-14 fade-up">
+        <div class="text-center max-w-2xl mx-auto mb-10 fade-up">
           <span
             class="inline-block text-xs font-semibold text-indigo-600 uppercase tracking-wider mb-3"
-            >Temas fundamentales</span
+            >FísicaLab · Portal de estudio</span
           >
-          <h2
+          <h1
             class="text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight mb-4"
           >
             Unidades de estudio
-          </h2>
+          </h1>
           <p class="text-slate-500 leading-relaxed">
             Cada unidad incluye teoría, ejemplos resueltos y simulaciones
             interactivas para reforzar tu aprendizaje.
@@ -325,7 +207,90 @@
         </div>
 
         <!-- Topics Grid -->
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Card 0: Presentaciones (destacada) -->
+          <a
+            href="presentaciones/cinematica-graficas/index.html"
+            target="_blank"
+            rel="noopener"
+            class="card-lift fade-up group relative bg-white rounded-2xl border-2 border-indigo-200 overflow-hidden hover:border-indigo-400 transition-all"
+          >
+            <div
+              class="absolute top-4 right-4 z-10 px-2.5 py-1 bg-indigo-600 text-white text-[10px] font-bold uppercase tracking-wider rounded-full"
+            >
+              Nuevo
+            </div>
+            <div
+              class="h-44 overflow-hidden relative bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600"
+            >
+              <svg
+                viewBox="0 0 400 176"
+                preserveAspectRatio="xMidYMid slice"
+                class="absolute inset-0 w-full h-full"
+                aria-hidden="true"
+              >
+                <g fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1">
+                  <path d="M20 30 H120 M20 30 V140 M20 140 H120" />
+                  <path d="M150 30 H250 M150 30 V140 M150 140 H250" />
+                  <path d="M280 30 H380 M280 30 V140 M280 140 H380" />
+                </g>
+                <path
+                  d="M20 140 Q70 30 120 140"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M150 140 L250 30"
+                  fill="none"
+                  stroke="#67e8f9"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M280 85 H380"
+                  fill="none"
+                  stroke="#fde68a"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                />
+                <text x="70" y="166" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="13" font-weight="600" font-family="Inter, sans-serif">x – t</text>
+                <text x="200" y="166" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="13" font-weight="600" font-family="Inter, sans-serif">v – t</text>
+                <text x="330" y="166" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="13" font-weight="600" font-family="Inter, sans-serif">a – t</text>
+              </svg>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center gap-2 mb-2">
+                <div
+                  class="w-8 h-8 bg-indigo-50 rounded-lg flex items-center justify-center"
+                >
+                  <i
+                    data-lucide="presentation"
+                    class="w-4 h-4 text-indigo-600"
+                  ></i>
+                </div>
+                <span
+                  class="text-xs font-medium text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full"
+                  >Presentaciones · Reveal.js</span
+                >
+              </div>
+              <h3 class="text-lg font-semibold text-slate-900 mb-1.5">
+                Gráficas x‑t, v‑t y a‑t
+              </h3>
+              <p class="text-sm text-slate-500 leading-relaxed">
+                Del movimiento de un cuerpo que cae con rozamiento a sus tres
+                gráficas: pendientes, áreas y su ecuación diferencial.
+              </p>
+              <div
+                class="flex items-center gap-1 mt-4 text-xs font-medium text-indigo-600 group-hover:gap-2 transition-all"
+              >
+                Abrir presentación
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </div>
+            </div>
+          </a>
+
           <!-- Card 1: Cinemática -->
           <a
             href="cinematica/cinematica.html"
@@ -949,7 +914,7 @@
               <div
                 class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center flex-shrink-0"
               >
-                <i data-lucide="youtube" class="w-6 h-6 text-green-600"></i>
+                <i data-lucide="monitor-play" class="w-6 h-6 text-green-600"></i>
               </div>
               <div>
                 <h3
